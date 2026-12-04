@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detecting maize fusarium with drone multispectral imagery · Marouan Jebrouni</title>
+<meta name="description" content="From drone flights to a validated classifier: multispectral imaging (Altum-PT), band registration, 22 vegetation indices, lab-confirmed ground truth and machine learning to detect maize fusarium.">
+<meta property="og:title" content="Detecting maize fusarium with drone multispectral imagery">
+<meta property="og:description" content="Drone multispectral imaging and machine learning on a 25-hectare maize plot, from image collection to model.">
+<meta name="theme-color" content="#0a1114">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-solid="1">
+<a class="skip" href="#video">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#about">Who am I</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
+    <a class="btn btn-light cta" href="index.html#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </div>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
+  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
+</div>
+
+<main>
+<section class="phero">
+  <i class="bggrid" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>Maize fusarium</span></div>
+    <div class="grid">
+      <div>
+        <span class="stepno">PROJECT 01 · DRONE · MACHINE LEARNING</span>
+        <h1>Detecting maize fusarium from a drone</h1>
+        <p class="lead">Can a multispectral camera see a fungal disease before the eye does? I flew a 25-hectare maize plot at four growth stages, built the image pipeline in Python and trained the classifiers against lab-confirmed ground truth.</p>
+        <div class="stats">
+          <div><b>25 ha</b><span>maize plot, Gharb</span></div><div><b>4</b><span>growth stages, V6 → R1</span></div><div><b>5 + 2</b><span>bands, pan + thermal</span></div>
+          <div><b>2.2 cm</b><span>ground resolution</span></div><div><b>22</b><span>vegetation indices</span></div><div><b>4</b><span>classifiers compared</span></div>
+        </div>
+        <div class="row" style="margin-top:1.6rem"><a class="btn btn-teal" href="#video">Watch the workflow <span class="arr" aria-hidden="true">▶</span></a><a class="btn btn-line" href="downloads/maize-fusarium-brochure.pdf" download>Project brochure (PDF)</a></div>
+      </div>
+      <div class="pmedia" id="heroLayers" aria-label="One drone capture shown as true colour, colour infrared, NDVI and vegetation mask">
+        <img src="assets/maize/c26_rgb.jpg" alt="True-colour composite of one Altum-PT capture" data-l="TRUE COLOUR · B4 B3 B2">
+        <img src="assets/maize/c26_cir.jpg" alt="" data-l="COLOUR INFRARED · NIR R G" style="opacity:0">
+        <img src="assets/maize/c26_ndvi.jpg" alt="" data-l="NDVI" style="opacity:0">
+        <img src="assets/maize/c26_rgb_masked.jpg" alt="" data-l="OTSU VEGETATION MASK" style="opacity:0">
+        <canvas data-anim="card" aria-hidden="true"></canvas>
+        <span class="cap" id="heroCap">TRUE COLOUR · B4 B3 B2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="pnavbar" aria-label="Sections"><div class="wrap">
+  <a href="#video">Video</a><a href="#pipeline">Pipeline</a><a href="#site">Site</a><a href="#flight">Flights</a><a href="#bands">Bands</a><a href="#calibration">Calibration</a><a href="#registration">Registration</a><a href="#indices">Indices &amp; mask</a><a href="#truth">Ground truth</a><a href="#models">Models</a><a href="#brochure">Brochure</a>
+</div></nav>
+
+<section class="sec night" id="video">
+  <div class="wrap">
+    <div class="head"><div><span class="label">The workflow, start to finish</span><h2>From the sky to the model.</h2></div>
+      <p>Every step of the chain on real data from the project: flight, calibration, captures, band registration, the data cube, indices, the NDVI histogram, ground truth and model construction.</p></div>
+    <div class="vid rv"><video controls playsinline preload="metadata" poster="assets/media/maize_workflow_poster.jpg"><source src="assets/media/maize_workflow.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+  </div>
+</section>
+
+<section class="sec" id="pipeline">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Methodology</span><h2>Eight steps, one chain.</h2></div><p>Click a step to jump to it. Every image below comes from the project's own captures.</p></div>
+    <div class="rail rv" style="--n:8">
+      <a class="st" href="#flight"><span class="dot"></span><div class="th"><img src="assets/maize/flight_plan.jpg" alt="" loading="lazy"></div><b>Plan &amp; fly</b><span>50 m, 2.2 cm/px, four missions</span></a>
+      <a class="st" href="#calibration"><span class="dot"></span><div class="th"><img src="assets/maize/crp_nir.jpg" alt="" loading="lazy"></div><b>Calibrate</b><span>Reflectance panel + sunlight sensor</span></a>
+      <a class="st" href="#bands"><span class="dot"></span><div class="th"><img src="assets/maize/c26_b4_nir.jpg" alt="" loading="lazy"></div><b>Capture bands</b><span>Blue, green, red, red edge, NIR</span></a>
+      <a class="st" href="#registration"><span class="dot"></span><div class="th"><img src="assets/maize/c26_zoom_unaligned.jpg" alt="" loading="lazy"></div><b>Register</b><span>ECC alignment, pixel to pixel</span></a>
+      <a class="st" href="#indices"><span class="dot"></span><div class="th"><img src="assets/maize/c26_ndvi.jpg" alt="" loading="lazy"></div><b>Stack &amp; index</b><span>5-band cube, 22 indices</span></a>
+      <a class="st" href="#indices"><span class="dot"></span><div class="th"><img src="assets/maize/c26_rgb_masked.jpg" alt="" loading="lazy"></div><b>Mask soil</b><span>NDVI + Otsu threshold</span></a>
+      <a class="st" href="#truth"><span class="dot"></span><div class="th" style="background:#f2f4f4"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#e9efe9"/><rect x="14" y="12" width="40" height="30" fill="#59b784" opacity=".8"/><rect x="62" y="12" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="14" y="48" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="62" y="48" width="40" height="30" fill="#59b784" opacity=".8"/><g stroke="#0a1114" stroke-width=".6" fill="none"><path d="M27 12v30M40 12v30M14 22h40M14 32h40M75 12v30M88 12v30M62 22h40M62 32h40M27 48v30M40 48v30M14 58h40M14 68h40M75 48v30M88 48v30M62 58h40M62 68h40"/></g></svg></div><b>Ground truth</b><span>Sampling + lab confirmation</span></a>
+      <a class="st" href="#models"><span class="dot"></span><div class="th" style="background:#0d1a1f"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#0d1a1f"/><g fill="#00bbb4"><rect x="14" y="52" width="10" height="26" opacity=".5"/><rect x="40" y="42" width="10" height="36" opacity=".65"/><rect x="66" y="30" width="10" height="48" opacity=".8"/><rect x="92" y="16" width="10" height="62"/></g><path d="M10 78h104" stroke="#2c4249"/></svg></div><b>Classify</b><span>RF, XGBoost, SVM, BPNN + RFE</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="site">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STUDY SITE</span><h2>A centre-pivot maize farm in the Gharb.</h2></div>
+      <p>Bouderra farm, Oulad Cheddad (Sidi Kacem province): silage maize under centre-pivot irrigation, a plot where fusarium had appeared in the three previous seasons. Warm, humid summers favour the disease.</p></div>
+    <div class="grid2">
+      <figure class="fig rv"><div class="frame"><img src="assets/maize/region_s2.jpg" alt="Sentinel-2 view of the Gharb plain between Kenitra and Meknes with the study site marked" loading="lazy"><svg viewBox="0 0 900 800" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g transform="translate(497 432)"><circle r="26" fill="none" stroke="#c9f25e" stroke-width="3"><animate attributeName="r" values="14;34;14" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle><circle r="7" fill="#c9f25e"/><text x="16" y="-14" fill="#fff" font-family="Outfit,sans-serif" font-size="26" font-weight="600" style="paint-order:stroke" stroke="#0a1114" stroke-width="5">Study site</text></g></svg><span class="cap">GHARB PLAIN · SENTINEL-2</span></div>
+        <figcaption>Regional view, Kenitra to Meknes. Sentinel-2 cloudless mosaic by EOX (contains modified Copernicus Sentinel data).</figcaption></figure>
+      <figure class="fig rv d1"><div class="frame"><img src="assets/maize/site_s2.jpg" alt="Sentinel-2 close-up of centre-pivot fields at the study farm" loading="lazy"><svg viewBox="0 0 1160 1000" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><circle cx="521" cy="510" r="244" fill="none" stroke="#c9f25e" stroke-width="4" stroke-dasharray="14 10"><animateTransform attributeName="transform" type="rotate" from="0 521 510" to="360 521 510" dur="40s" repeatCount="indefinite"/></circle><text x="560" y="230" fill="#fff" font-family="Outfit,sans-serif" font-size="34" font-weight="600" style="paint-order:stroke" stroke="#0a1114" stroke-width="6">centre-pivot field</text></svg><span class="cap">FARM SCALE · 10 M PIXELS</span></div>
+        <figcaption>Farm scale: the study plot is the 25-hectare maize half of a centre-pivot field (see the flight plan below). At 10 m, Sentinel-2 only flags large stressed zones; the drone sees individual plants.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="flight">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 01 · PLAN &amp; FLY</span><h2>Four missions, one at each key stage.</h2></div>
+      <p>A DJI Matrice 300 RTK carried the Altum-PT camera on parallel lines over the plot, with an RTK base station for centimetre positioning. Each mission flew at 11:30 to keep the light comparable.</p></div>
+    <div class="grid2" style="align-items:start">
+      <figure class="fig rv"><div class="frame" id="planFrame"><img src="assets/maize/flight_plan.jpg" alt="Flight plan: parallel flight lines over the maize half of the pivot" loading="lazy"><canvas id="planCv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"></canvas><span class="cap">FLIGHT PLAN · MISSION PLANNER</span></div>
+        <figcaption>The flight lines over the maize half of the pivot, from the mission planner.</figcaption></figure>
+      <div class="rv d1">
+        <div class="grid2" style="gap:.8rem;align-items:stretch">
+          <div class="card"><span class="ic" style="background:var(--teal)">ALT</span><h3>50 m altitude</h3><p>2.2 cm per pixel on the ground.</p></div>
+          <div class="card"><span class="ic" style="background:var(--sky)">5</span><h3>5 m/s</h3><p>Constant speed along each line.</p></div>
+          <div class="card"><span class="ic" style="background:var(--leaf)">20%</span><h3>20 % overlap</h3><p>Front and side, full plot coverage.</p></div>
+          <div class="card"><span class="ic" style="background:var(--lime)">1.1k</span><h3>≈ 1,100 images</h3><p>Per band and per mission.</p></div>
+        </div>
+        <h3 style="margin:1.6rem 0 .8rem;font-size:1.1rem">Growth stages flown</h3>
+        <div id="stages" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem"></div>
+      </div>
+    </div>
+    <div style="margin-top:3rem" class="rv">
+      <div class="row" style="justify-content:space-between;margin-bottom:.8rem"><h3 style="font-size:1.2rem">200 consecutive captures from one survey</h3>
+        <div class="vtools" style="background:none;border:0;padding:0" role="group" aria-label="Capture composite"><button data-g="cir" aria-pressed="true">Colour infrared</button><button data-g="rgb" aria-pressed="false">True colour</button><button data-g="ndvi" aria-pressed="false">NDVI</button></div></div>
+      <div class="frame" style="aspect-ratio:2064/774"><canvas id="gridCv" style="width:100%;height:100%" role="img" aria-label="Grid of 200 drone captures revealed in flight order"></canvas></div>
+      <p style="font-size:.86rem;color:#9fb0b5;margin-top:.6rem">Each tile is one capture, in flight order: the reflectance panel before take-off, the climb, then line after line over the field edge, the canopy and the irrigation tracks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bands">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 02 · CAPTURE THE SPECTRUM</span><h2>Five bands, one capture.</h2></div>
+      <p>The Altum-PT records five narrow bands at the same instant, plus a panchromatic and a thermal sensor. Healthy maize reflects strongly in the near infrared; stress shows first in the red edge and NIR.</p></div>
+    <div class="spectrum rv" id="spectrum" aria-hidden="true"></div>
+    <div class="spec-ax"><span>400 nm</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900 nm</span></div>
+    <div class="grid2" style="margin-top:1.6rem;align-items:start">
+      <div class="viewer rv"><div class="stage"><img id="bandBig" src="assets/maize/c26_b4_nir.jpg" alt="Near-infrared band of one capture"></div><div class="vlegend" id="bandInfo">NIR · 842 nm ± 57 · canopy appears bright</div></div>
+      <div class="rv d1"><div class="bandx" id="bandx"></div>
+        <div class="grid2" style="margin-top:1rem;gap:.8rem;align-items:start">
+          <figure class="fig"><img src="assets/maize/c26_thermal.jpg" alt="Thermal image of the same field edge" loading="lazy"><figcaption>Thermal (LWIR 8–14 µm, 320 × 256 px): bare soil hot, transpiring canopy cool.</figcaption></figure>
+          <div class="note">In this capture the field edge splits the frame: bare soil on the left, maize on the right. Read how each band separates them, then see the indices built from them below.</div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="calibration">
+  <div class="wrap">
+    <div class="grid2">
+      <figure class="fig rv"><div class="frame"><img src="assets/maize/crp_nir.jpg" alt="Calibrated reflectance panel photographed by the Altum-PT before take-off" loading="lazy"><span class="cap">CALIBRATION PANEL · NIR</span></div></figure>
+      <div class="rv d1"><span class="stepno">STEP 03 · CALIBRATE</span><h2 style="font-size:clamp(1.8rem,2.6vw,2.8rem)">From digital numbers to reflectance.</h2>
+        <p class="lead" style="margin-top:1rem">Before each flight the camera photographs a panel of known reflectance. A sunlight sensor (DLS2) on top of the drone records irradiance during the flight.</p>
+        <div class="card" style="margin:1.2rem 0"><p style="font:500 1.05rem/1.9 var(--fm);color:var(--night)">C<sub>i</sub> = R<sub>panel,i</sub> / DN<sub>panel,i</sub><br>ρ<sub>i</sub>(x, y) = DN<sub>i</sub>(x, y) × C<sub>i</sub></p></div>
+        <p style="color:var(--muted)">One coefficient per band turns raw values into surface reflectance between 0 and 1, so the four missions can be compared despite changing light. Done in Python with Rasterio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="registration">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 04 · REGISTER THE BANDS</span><h2>Five lenses, one pixel grid.</h2></div>
+      <p>Each band comes from its own lens, so the five images are shifted by tens of pixels. I align them with ECC maximisation (OpenCV), otherwise every index mixes soil with leaves. Drag the slider.</p></div>
+    <div class="grid2" style="align-items:start">
+      <div class="compare rv" id="cmp" style="--x:50%"><img src="assets/maize/c26_zoom_aligned.jpg" alt="Bands after registration"><img class="top" src="assets/maize/c26_zoom_unaligned.jpg" alt="Bands before registration"><span class="handle"></span><span class="lab l">AFTER · aligned</span><span class="lab r">BEFORE · raw bands</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after registration"></div>
+      <div class="rv d1"><div class="chart" style="background:var(--night2);border-color:#22343a"><h3 style="color:#fff">Shift found for each band (capture shown)</h3><p class="sub" style="color:#9fb0b5">Reference: green band. Homography fitted on gradient images at half resolution, applied at full resolution.</p><div id="shiftTbl"></div></div>
+        <p style="font-size:.88rem;color:#9fb0b5;margin-top:.8rem">The near-infrared band has the lowest correlation with green because leaves and soil swap brightness between the two; aligning it through the red edge gives the same result, which confirms the fit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="indices">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 05–06 · INDICES &amp; VEGETATION MASK</span><h2>Stack, compute, keep only the plants.</h2></div>
+      <p>The aligned bands become a five-channel cube. From it I compute 22 vegetation indices, then an Otsu threshold on NDVI separates plants from soil, so the model only sees maize.</p></div>
+    <div class="grid2" style="align-items:start">
+      <div class="viewer rv"><div class="stage" id="lvStage"></div><div class="vtools" id="lvTools" role="group" aria-label="Layer"></div><div class="vlegend" id="lvLegend"></div></div>
+      <div class="rv d1">
+        <div class="chart"><h3>NDVI histogram and Otsu threshold</h3><p class="sub" id="histSub">Capture shown on the left, all pixels.</p><svg id="hist" viewBox="0 0 520 230" role="img" aria-label="Histogram of NDVI values with the Otsu threshold"></svg></div>
+        <h3 style="margin:1.4rem 0 .7rem;font-size:1.1rem">The 22 indices computed</h3>
+        <div class="chips2" id="idxChips"></div>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:.6rem">Highlighted: indices kept as important at every stage by recursive feature elimination, with the green, red-edge and NIR reflectances.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="truth">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 07 · GROUND TRUTH</span><h2>Every label confirmed in the field and the lab.</h2></div>
+      <p>Sentinel-2 indices pointed to suspect zones before each flight. Agronomists then sampled plants on a grid, and the lab confirmed <i>Fusarium</i> on PDA medium under the microscope.</p></div>
+    <div class="grid4 rv" id="truthSteps"></div>
+    <div class="grid2" style="margin-top:2rem;align-items:center">
+      <div class="chart rv"><h3>Healthy and diseased area, by mission</h3><p class="sub">Share of the annotated area (labels in the project report); no significant change between missions (Fisher's exact test).</p><svg id="balance" viewBox="0 0 520 200" role="img" aria-label="Share of healthy and diseased area per mission"></svg><div class="legend"><span><i style="background:#59b784"></i>healthy</span><span><i style="background:#c8871a"></i>diseased</span></div></div>
+      <div class="note rv d1">A 100 m² sub-block was labelled <b>diseased</b> when at least 30 % of its sampled plants carried confirmed symptoms, otherwise <b>healthy</b>. These polygons were then used to clip the image mosaic (ArcGIS, overlaps removed) into the training data.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="models">
+  <div class="wrap">
+    <div class="head"><div><span class="stepno">STEP 08 · CLASSIFY</span><h2>The signal grows with the disease.</h2></div>
+      <p>Four classifiers on 5 bands + 22 indices (Set I), 80 % training and 20 % test, at each stage. Random Forest led, so it drove recursive feature elimination (Set II) and a 5-fold cross-validation.</p></div>
+    <div class="grid2" style="align-items:start">
+      <div class="chart rv"><h3 style="color:#fff">Four models, four stages (Set I, test set)</h3><div class="seg" id="metricSeg" role="group" aria-label="Metric"></div><svg id="perfChart" viewBox="0 0 560 300" role="img" aria-label="Model performance by growth stage"></svg><div class="legend" id="perfLeg"></div></div>
+      <div class="rv d1">
+        <div class="chart"><h3 style="color:#fff">Features that differ between healthy and diseased maize</h3><p class="sub" style="color:#9fb0b5">Number of the 27 features with a significant t-test (p &lt; 0.05).</p><svg id="sigChart" viewBox="0 0 520 170" role="img" aria-label="Number of significant features per stage"></svg></div>
+        <div class="chart" style="margin-top:1rem"><h3 style="color:#fff">Random Forest after feature selection (Set II)</h3><p class="sub" style="color:#9fb0b5">Test set and 5-fold cross-validation, F1-score.</p><svg id="rfChart" viewBox="0 0 520 190" role="img" aria-label="Random Forest F1-score, Set I versus Set II and cross-validation"></svg><div class="legend"><span><i style="background:#3c5a64"></i>Set I, test</span><span><i style="background:#00bbb4"></i>Set II, test</span><span><i style="background:#c9f25e"></i>Set II, 5-fold CV</span></div></div>
+      </div>
+    </div>
+    <div class="kpis" style="margin-top:2.2rem">
+      <div class="kpi" style="background:var(--night2);border-color:#22343a"><span class="tagk" style="color:#9fb0b5">OVERALL ACCURACY · R1</span><div class="v" style="color:#fff"><span data-count="0.84">0.84</span></div><p style="color:#b5c2c5">Random Forest, RFE-selected features, test set.</p></div>
+      <div class="kpi" style="background:var(--night2);border-color:#22343a"><span class="tagk" style="color:#9fb0b5">RECALL · R1</span><div class="v" style="color:#fff"><span data-count="0.85">0.85</span></div><p style="color:#b5c2c5">Share of diseased zones the model finds.</p></div>
+      <div class="kpi" style="background:var(--night2);border-color:#22343a"><span class="tagk" style="color:#9fb0b5">PRECISION · R1</span><div class="v" style="color:#fff"><span data-count="0.80">0.80</span></div><p style="color:#b5c2c5">Share of flagged zones that are truly diseased.</p></div>
+      <div class="kpi" style="background:var(--night2);border-color:#22343a"><span class="tagk" style="color:#9fb0b5">5-FOLD CV · R1</span><div class="v" style="color:#fff"><span data-count="0.83">0.83</span></div><p style="color:#b5c2c5">Mean accuracy across folds (F1 0.81): little over-fitting.</p></div>
+    </div>
+    <div class="note" style="margin-top:1.6rem">What it means: at V6 the disease is almost invisible to the sensor (accuracy ≈ 0.5); from tasselling (VT) onwards the red-edge and NIR signal separates healthy from diseased maize, and by R1 the model is reliable enough to target scouting and treatment.</div>
+  </div>
+</section>
+
+<section class="sec" id="brochure">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="rv"><span class="label">Take it with you</span><h2>The project on two pages.</h2>
+        <p class="lead" style="margin-top:1rem">A printable brochure with the study site, the chain from flight to model, the key figures and results.</p>
+        <div class="row" style="margin-top:1.4rem"><a class="btn btn-dark" href="downloads/maize-fusarium-brochure.pdf" download>Download the brochure (PDF) <span class="arr" aria-hidden="true">↓</span></a></div>
+        <p class="note" style="margin-top:1.6rem">The drone data belong to the host institution and are not distributed. I am happy to walk through the pipeline and code in an interview.</p></div>
+      <a class="rv d1" href="downloads/maize-fusarium-brochure.pdf" download style="display:block"><img src="assets/maize/brochure_preview.jpg" alt="Preview of the two-page project brochure" loading="lazy" style="border-radius:var(--r);box-shadow:0 30px 70px rgba(10,17,20,.18)"></a>
+    </div>
+    <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="index.html#projects">← All projects</a><a class="btn btn-dark" href="soil-organic-matter.html">Next: soil organic matter mapping <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand" style="color:#fff"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></span><p style="margin-top:.9rem;max-width:40ch">Agronomist engineer, data science in agriculture.</p></div>
+    <div><h4>Projects</h4><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="argan-yield.html">SIG-ARGANE argan yield</a></div>
+    <div><h4>Contact</h4><a href="mailto:marouanjebrouni839@gmail.com">marouanjebrouni839@gmail.com</a><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#">Back to top ↑</a></div>
+    <div class="base"><span>© Marouan Jebrouni</span><span>Drone imagery: Marouan Jebrouni · Satellite: Sentinel-2 cloudless by EOX (Copernicus data)</span></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/maize.js"></script>
+</body>
+</html>

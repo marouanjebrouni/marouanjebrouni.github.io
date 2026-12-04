@@ -1,0 +1,9 @@
+method,code,validation,rmse,r2,bias,mae
+"Ordinary kriging, nugget fixed at 0 (initial version)",OK0,random_10x5,2.383,0.515,-0.027,1.697
+"Ordinary kriging, nugget estimated",OKn,random_10x5,2.44,0.491,-0.022,1.759
+"Random Forest (distance to river, elevation, x, y)",RF,random_10x5,2.091,0.627,0.006,1.526
+Regression kriging (RF + kriging of residuals),RKn,random_10x5,2.118,0.617,0.002,1.541
+"Ordinary kriging, nugget fixed at 0 (initial version)",OK0,spatial_blocks_10x5,3.021,0.22,0.627,2.423
+"Ordinary kriging, nugget estimated",OKn,spatial_blocks_10x5,2.881,0.291,0.353,2.231
+"Random Forest (distance to river, elevation, x, y)",RF,spatial_blocks_10x5,2.459,0.483,-0.21,1.861
+Regression kriging (RF + kriging of residuals),RKn,spatial_blocks_10x5,2.389,0.513,-0.186,1.814

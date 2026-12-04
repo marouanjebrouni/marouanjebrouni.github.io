@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital mapping of soil organic matter · Marouan Jebrouni</title>
+<meta name="description" content="Kriging, Random Forest and regression kriging compared on 153 soil samples from the Meuse floodplain, with random and spatial cross-validation and a calibrated uncertainty map. Data and code downloadable.">
+<meta property="og:title" content="Digital mapping of soil organic matter">
+<meta property="og:description" content="Geostatistics and machine learning on 153 soil samples, with an uncertainty map that keeps its promise. Data and code downloadable.">
+<meta name="theme-color" content="#0a1114">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-solid="1">
+<a class="skip" href="#cs-summary">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#about">Who am I</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
+    <a class="btn btn-light cta" href="index.html#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </div>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
+  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
+</div>
+<main>
+<section class="phero">
+  <i class="bggrid" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>Soil organic matter mapping</span></div>
+    <div class="grid">
+      <div>
+        <span class="stepno">PROJECT 02 · SOIL · GEOSTATISTICS</span>
+        <h1>Digital mapping of soil organic matter</h1>
+        <p class="lead">With 153 soil samples from a floodplain, I compared ordinary kriging, a Random Forest and regression kriging, then mapped organic matter and its uncertainty over 5.9&nbsp;km². Everything is downloadable and reproducible.</p>
+        <div class="stats">
+          <div><b>153</b><span>topsoil samples</span></div><div><b>4</b><span>models compared</span></div><div><b>2</b><span>validations, random + spatial</span></div>
+          <div><b>90 %</b><span>interval coverage, as promised</span></div><div><b>3,686</b><span>cells of 40 m mapped</span></div><div><b>18</b><span>files to download</span></div>
+        </div>
+        <div class="row" style="margin-top:1.6rem"><a class="btn btn-teal" href="downloads/soil-om-mapping/soil_om_mapping_project.zip" download="soil_om_mapping_project.zip" data-dl data-msg="#dlmsg2">Download the project (.zip) <span class="arr" aria-hidden="true">↓</span></a><a class="btn btn-line" href="#cs-area">See the study area</a></div>
+        <p class="status" id="dlmsg2" aria-live="polite"></p>
+      </div>
+      <div class="mapcard" aria-label="Interactive map">
+        <div class="mtools" role="group" aria-label="Map layer"><button id="mMo" aria-pressed="true">Organic matter</button><button id="mSd" aria-pressed="false">Uncertainty</button><button id="mPt" aria-pressed="true">Samples</button></div>
+        <div class="mapbox"><canvas id="mapcv" role="img" aria-label="Interactive kriging map of soil organic matter"></canvas></div>
+        <div class="mlegend"><span id="lgName" style="white-space:nowrap">Predicted SOM (%)</span><div style="flex:1"><div class="ramp" id="lgRamp"></div><div class="ticks" id="lgTicks"></div></div></div>
+        <div class="readout" id="readout">Loading the 3,686-cell grid…</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pbody case sec">
+  <div class="wrap">
+    <nav class="toc" aria-label="Case study sections">
+      <a href="#cs-summary">Summary</a><a href="#cs-area">Study area</a><a href="#cs-data">Data</a><a href="#cs-method">Method</a><a href="#cs-structure">Spatial structure</a><a href="#cs-models">Model comparison</a><a href="#cs-uncert">Uncertainty</a><a href="#cs-map">The map</a><a href="#cs-discussion">Discussion</a><a href="#cs-files">Files &amp; code</a><a href="#cs-refs">References</a>
+    </nav>
+    <div class="cs">
+<section id="cs-summary">
+        <h2>Summary: the map holds, and I know where it is fragile</h2>
+        <p>I wanted to answer a practical question: from a limited number of soil samples, can we draw a reliable map of soil organic matter (SOM), and say honestly where it is less reliable? I compared three approaches. <strong>Ordinary kriging</strong> uses only the proximity between points. A <strong>Random Forest</strong> learns the relationship between SOM and landscape variables. <strong>Regression kriging</strong> combines both: the model explains the trend and kriging recovers what it leaves behind.</p>
+        <p>I tested every method twice: with a standard random cross-validation, where a test point almost always has a close neighbour, and with a spatial cross-validation that removes whole zones. The second test is closer to real fieldwork, where you predict a plot nobody has sampled yet.</p>
+        <div class="find3">
+          <div><b>The river drives SOM</b><span>SOM falls clearly with distance to the river (Spearman ρ = −0.66): 8.3 % on average where floods come about every two years, 6.4 % in the least exposed zones.</span></div>
+          <div><b>Covariates pay off</b><span>The Random Forest cuts the error by 12 % against the initial kriging. Far from samples, regression kriging is the most robust (RMSE 2.39 %, R² 0.51, against 0.29 for kriging alone).</span></div>
+          <div><b>Uncertainty that tells the truth</b><span>Re-running the analysis, I found the variogram nugget was fixed at zero by default. Estimated (26 % of the sill), it makes the 90 % interval exact: 90 % of observations fall inside, against 82 % before.</span></div>
+        </div>
+      </section>
+
+      <section id="cs-area">
+        <h2>Study area: a floodplain seen from space</h2>
+        <p>The samples lie on the Dutch bank of the Meuse near Stein, inside a meander between the river and the Juliana Canal. Floods deposit fine, organic sediment close to the river; that is the gradient the models have to learn. Toggle the layers: satellite, samples, and the kriged map draped on the terrain.</p>
+        <div class="two" style="align-items:start">
+<div class="terrain" id="terrain">
+          <div class="stage"><img src="assets/soil/s2_study.jpg" alt="Sentinel-2 view of the Meuse floodplain at Stein" id="tImg"><img class="ov" src="assets/soil/som_overlay.png" alt="" id="tOv" style="opacity:0"><svg class="pts" id="tPts" aria-label="Soil sample locations"></svg><div class="tip" id="tTip"></div></div>
+          <div class="ttools" role="group" aria-label="Layers"><button id="tSat" aria-pressed="true">Satellite only</button><button id="tSmp" aria-pressed="false">Samples</button><button id="tMap" aria-pressed="false">Kriged organic matter</button>
+            <label>opacity <input type="range" id="tOp" min="20" max="100" value="85"></label></div>
+          <div class="mlegend" style="padding:.4rem .7rem;background:var(--night2);color:#cfe0e2;margin:0"><span style="white-space:nowrap">Organic matter (%)</span><div style="flex:1;max-width:22rem"><div class="ramp" style="background:linear-gradient(90deg,#ffffe5,#fff7bc,#fee391,#fec44f,#fe9929,#ec7014,#cc4c02,#993404,#662506)"></div><div class="ticks" style="color:#9fb0b5"><span>2</span><span>5</span><span>8</span><span>11</span><span>15</span></div></div></div>
+          <div class="attrib">Imagery: Sentinel-2 cloudless by EOX IT Services GmbH, <a href="https://s2maps.eu" target="_blank" rel="noopener" style="color:#9fd9d5">s2maps.eu</a> (contains modified Copernicus Sentinel data), 10 m. To rebuild it in Google Earth Engine, use <code>gee/study_area_sentinel2.js</code> from the project files.</div>
+        </div>
+        <div><figure style="margin:0"><img src="assets/soil/s2_context.jpg" alt="Regional Sentinel-2 view from Maastricht to Sittard with the study window outlined" loading="lazy"><figcaption>Regional context, Maastricht to Sittard: the study window is outlined; the river marks the border with Belgium.</figcaption></figure>
+          <div class="find3" style="grid-template-columns:minmax(0,1fr);margin:0">
+            <div><b>3.5 × 4.6 km window</b><span>Satellite crop around the 40 m prediction grid, with a 300 m margin.</span></div>
+            <div><b>Projected exactly</b><span>Samples and grid converted from Dutch RD New (EPSG:28992) to WGS84 with PyProj before being placed on the image.</span></div>
+            <div><b>Reproducible</b><span>A Google Earth Engine script rebuilds a Sentinel-2 composite and NDVI of the same window.</span></div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section id="cs-data">
+        <h2>Data: 153 points in a floodplain</h2>
+        <div class="two">
+          <div>
+            <p>The <em>Meuse</em> dataset is a classic of geostatistics: topsoil samples from the floodplain of the river Meuse near the village of Stein, in the Netherlands. Each point combines laboratory analyses with a few landscape variables. Of 155 points, two have no organic matter measurement, which leaves 153 over an extent of about 2.8 × 3.9&nbsp;km. The median distance between a point and its nearest neighbour is 103&nbsp;m (353&nbsp;m at most).</p>
+            <p>It is an open, well-documented training ground, ideal for comparing methods. It is not a Moroccan soil: I transfer the approach, not the numbers.</p>
+            <p>Mean SOM is 7.5 % (median 6.9 %), with a wide spread (coefficient of variation 46 %) and a tail towards high values (skewness 0.87). Soil type 1 is the richest (8.8 % on average, 97 points), ahead of types 3 (6.0 %, 12 points) and 2 (5.0 %, 44 points).</p>
+          </div>
+          <div class="scroll">
+            <table><thead><tr><th>Variable</th><th>Use in the project</th><th>Unit</th></tr></thead><tbody>
+              <tr><td><code>om</code></td><td>Soil organic matter, the mapped variable</td><td>%</td></tr>
+              <tr><td><code>x</code>, <code>y</code></td><td>Coordinates (RD New, EPSG:28992); RF covariates</td><td>m</td></tr>
+              <tr><td><code>dist</code></td><td>Normalised distance to the river (0–1); covariate</td><td>–</td></tr>
+              <tr><td><code>dist.m</code></td><td>Distance to the river, for exploration</td><td>m</td></tr>
+              <tr><td><code>elev</code></td><td>Relative elevation; covariate</td><td>m</td></tr>
+              <tr><td><code>ffreq</code></td><td>Flooding frequency class (1 to 3)</td><td>–</td></tr>
+              <tr><td><code>soil</code></td><td>Soil type (1 to 3)</td><td>–</td></tr>
+            </tbody></table>
+            <table><thead><tr><th>Statistic (n = 153)</th><th class="n">SOM (%)</th></tr></thead><tbody>
+              <tr><td>Mean · median</td><td class="n">7.48 · 6.90</td></tr>
+              <tr><td>Standard deviation</td><td class="n">3.43</td></tr>
+              <tr><td>Minimum · maximum</td><td class="n">1.0 · 17.0</td></tr>
+              <tr><td>1st · 3rd quartile</td><td class="n">5.3 · 9.0</td></tr>
+              <tr><td>Mean by flooding class 1 · 2 · 3</td><td class="n">8.33 · 6.56 · 6.36</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <figure><img src="downloads/soil-om-mapping/figures/fig1_data.png" alt="Sampling design coloured by soil organic matter, histogram of values, and SOM against distance to the river">
+        <figcaption><b>Figure 1.</b> (a) The 153 points, coloured by measured SOM. (b) Distribution of values (1 % bins); solid line = mean, dashed line = median. (c) SOM against distance to the river; ρ = Spearman rank correlation.</figcaption></figure>
+      </section>
+
+      <section id="cs-method">
+        <h2>Method: four models, two tests</h2>
+        <p>The whole pipeline is one Python script with fixed random seeds: run again, it returns exactly the numbers on this page.</p>
+        <ol class="steps">
+          <li><b>Variography</b><span>Experimental semivariance in 12 classes up to 1,800 m, spherical model fitted by least squares (scikit-gstat). Two versions: nugget fixed at 0 (library default, my initial version) and nugget estimated (final). Anisotropy checked along and across the river.</span></li>
+          <li><b>Ordinary kriging</b><span>Interpolation with PyKrige and the variogram model; every prediction comes with its kriging standard deviation.</span></li>
+          <li><b>Random Forest</b><span>500 trees, at least 3 points per leaf. Covariates: distance to the river, relative elevation, x and y coordinates.</span></li>
+          <li><b>Regression kriging</b><span>Random Forest, then kriging of its out-of-bag residuals (predictions on the points each tree has not seen), so that no over-fitting gets kriged. Residual variogram refitted in every fold.</span></li>
+          <li><b>Two validations</b><span>Random: 10 folds repeated 5 times, 765 predictions per method. Spatial: 10 blocks of neighbouring points (k-means on coordinates), each block predicted without any of its points, 5 partitions.</span></li>
+          <li><b>Uncertainty and map</b><span>Share of observations inside ±1.645 σ (90 %) and ±1.96 σ (95 %). 40 m grid; cells more than 250 m from a sample excluded. CSV and GIS exports.</span></li>
+        </ol>
+        <div class="callout"><b>A choice worth knowing.</b> As in my first version, the ordinary-kriging variogram is fitted once on all 153 points and kept fixed in every fold. That slightly favours kriging in the comparison, so the gaps with the covariate methods are on the cautious side.</div>
+      </section>
+
+      <section id="cs-structure">
+        <h2>Spatial structure: a range of about 880 m, and a nugget that matters</h2>
+        <div class="two">
+          <div>
+            <p>The variogram tells how far two points stay alike. Here the resemblance fades at around 884&nbsp;m: beyond that, two points are no more alike than two points taken at random. The nugget measures what varies at very short distance, a mix of measurement error and differences over less than about a hundred metres.</p>
+            <p>Panel (b) shows a clear anisotropy. I estimated the river axis from the 22 points within 30&nbsp;m of the river, then compared pairs of points oriented along it and across it. Between 300 and 450&nbsp;m, semivariance reaches 15.2&nbsp;%² across the river against 6.6&nbsp;%² along it. SOM changes fast as you move away from the river and slowly as you follow it, which is what flood deposits should produce. I describe it without modelling it: anisotropic kriging is on my list of improvements.</p>
+          </div>
+          <div class="callout" style="margin-top:0"><b>What I corrected when I re-ran the analysis.</b> In my first version I reported a nugget "close to zero". Re-reading the code, I saw it was not a result: the library fixes the nugget at zero by default. Once estimated, it is 3.3&nbsp;%², or 26 % of the sill, and the model fits the points better (fit error 0.55 against 0.81). The range moves from 698 to 884&nbsp;m. This detail barely changes the map, but it changes the uncertainty a lot (see below).</div>
+        </div>
+        <figure><img src="downloads/soil-om-mapping/figures/fig2_variograms.png" alt="Experimental variogram with two spherical models, and semivariance along and across the river">
+        <figcaption><b>Figure 2.</b> (a) Experimental semivariance (point size proportional to the number of pairs) and two spherical models: nugget estimated (retained) and nugget fixed at 0 (initial version); dotted line = sample variance (11.8&nbsp;%²). (b) Semivariance of pairs oriented along and across the river (tolerance ±22.5°, 150 m classes, classes with fewer than 30 pairs omitted).</figcaption></figure>
+      </section>
+
+      <section id="cs-models">
+        <h2>Model comparison: Random Forest wins narrowly, regression kriging holds best at a distance</h2>
+        <div class="two">
+          <div>
+            <p>In random cross-validation, the Random Forest is the most accurate (RMSE 2.09 %, R² 0.63), very close to regression kriging (2.12 %, 0.62). Both clearly beat kriging alone (2.38 to 2.44 %). With 153 points, the gap between the first two is within the noise; the gap with kriging alone is not.</p>
+            <p>Permutation importance explains why: shuffling the distance to the river raises the squared error by 11.3&nbsp;%², against 1.7 at most for the other variables. Distance to the river carries almost all the information.</p>
+            <p>Spatial cross-validation changes the ranking. Deprived of whole zones, kriging alone loses up to 27 % of its accuracy and explains only 22 to 29 % of the variance. The Random Forest loses 18 %, regression kriging only 13 %: it becomes the best (RMSE 2.39 %, R² 0.51), with an error 17 % lower than ordinary kriging. For sparsely sampled areas, covariates plus kriging of residuals is the combination I would keep.</p>
+          </div>
+          <div class="scroll">
+            <table><thead><tr><th>Method</th><th class="n">RMSE random</th><th class="n">R²</th><th class="n">RMSE spatial</th><th class="n">R²</th></tr></thead><tbody>
+              <tr><td>Kriging, nugget fixed at 0 (initial)</td><td class="n">2.38 %</td><td class="n">0.51</td><td class="n">3.02 %</td><td class="n">0.22</td></tr>
+              <tr><td>Ordinary kriging, nugget estimated</td><td class="n">2.44 %</td><td class="n">0.49</td><td class="n">2.88 %</td><td class="n">0.29</td></tr>
+              <tr class="best"><td>Random Forest</td><td class="n">2.09 %</td><td class="n">0.63</td><td class="n">2.46 %</td><td class="n">0.48</td></tr>
+              <tr class="best"><td>Regression kriging</td><td class="n">2.12 %</td><td class="n">0.62</td><td class="n">2.39 %</td><td class="n">0.51</td></tr>
+            </tbody></table>
+            <p style="font-size:14px;color:var(--muted)">RMSE in % SOM. Random validation: 10 folds × 5 repeats. Spatial validation: 10 blocks, mean of 5 partitions. All biases below 0.7 points; details (bias, MAE) in <code>cv_metrics.csv</code>.</p>
+          </div>
+        </div>
+        <figure><img src="downloads/soil-om-mapping/figures/fig3_validation.png" alt="Observed against predicted SOM for ordinary kriging, Random Forest and regression kriging">
+        <figcaption><b>Figure 3.</b> Observed against predicted in random cross-validation. Each point is the mean of its 5 out-of-sample predictions; RMSE and R² use the 765 individual predictions. Diagonal = perfect prediction. All three methods flatten the highest values, a classic smoothing effect.</figcaption></figure>
+        <figure><img src="downloads/soil-om-mapping/figures/fig4_robustness.png" alt="Increase in error from random to spatial validation, and Random Forest covariate importance">
+        <figcaption><b>Figure 4.</b> (a) RMSE in random (circle) and spatial (square) validation; the percentage is the increase in error. (b) Permutation importance of the Random Forest covariates: increase in squared error when the variable is shuffled, mean over 50 folds; bars = standard deviation across folds.</figcaption></figure>
+      </section>
+
+      <section id="cs-uncert">
+        <h2>Uncertainty: a 90 % interval that keeps its promise</h2>
+        <div class="two">
+          <div>
+            <p>An uncertainty map is only worth something if it tells the truth. To check, I looked in cross-validation at whether observations fall inside the interval that kriging announces. With the nugget fixed at zero, the model believed it was too precise near the samples: its "90 %" interval held only 82 % of observations. With the nugget estimated, it holds 90 %, and the variance of standardised errors drops from 1.80 to 0.97, close to the ideal value of 1.</p>
+            <p>For carbon monitoring or a fertilisation recommendation, that honesty matters more than a tenth of a point of RMSE.</p>
+          </div>
+          <div class="scroll">
+            <table><thead><tr><th>Variogram</th><th class="n">Variance of standardised errors</th><th class="n">In 90 % PI</th><th class="n">In 95 % PI</th></tr></thead><tbody>
+              <tr><td>Nugget fixed at 0</td><td class="n">1.80</td><td class="n">82 %</td><td class="n">86 %</td></tr>
+              <tr class="best"><td>Nugget estimated</td><td class="n">0.97</td><td class="n">90 %</td><td class="n">93 %</td></tr>
+            </tbody></table>
+            <p style="font-size:14px;color:var(--muted)">Share of observations inside the announced prediction interval (PI); random validation, 765 predictions. Ideal: variance 1, coverage 90 and 95 %. In spatial validation, 90 % coverage is 91 % (nugget 0) and 92 % (nugget estimated): the under-estimation is concentrated near the samples.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="cs-map">
+        <h2>The map: a rich band along the river</h2>
+        <div class="two">
+          <div>
+            <p>The final map is ordinary kriging with the estimated nugget, on a 40&nbsp;m grid. I did not map beyond 250&nbsp;m from a sample: 3,686 cells remain, or 5.9&nbsp;km². The highest values form a band along the river, on the north-west edge of the area. Predicted SOM ranges from 1.9 to 14.6 % (mean 7.7 %); the kriging standard deviation ranges from 2.1 to 3.2 % (median 2.4 %), lowest near the samples and highest at the edges.</p>
+            <p>The map from my first version gives almost the same picture (correlation of 0.97 between the two grids): correcting the nugget mostly made the uncertainty right.</p>
+            <p>Why a kriging map rather than regression kriging, which is better at a distance? Because this dataset gives elevation only at the 153 points. Mapping with the Random Forest needs continuous layers over the whole area: a digital elevation model, a distance-to-river raster, satellite indices. That is the next step.</p>
+          </div>
+          <div>
+            <h3 style="margin-top:0">Share of the mapped area</h3>
+            <div class="sbar"><span>SOM &lt; 4 %</span><i style="width:6%;background:#fee391"></i><span class="n">6 %</span></div>
+            <div class="sbar"><span>4 to 8 %</span><i style="width:56%;background:#fe9929"></i><span class="n">56 %</span></div>
+            <div class="sbar"><span>SOM &gt; 8 %</span><i style="width:39%;background:#993404"></i><span class="n">39 %</span></div>
+            <p style="font-size:14px;color:var(--muted)">Rounded shares (they sum to 101 %). Initial version: 7, 56 and 37 %. The interactive map at the top of this page shows the same grid.</p>
+          </div>
+        </div>
+        <figure><img src="downloads/soil-om-mapping/figures/fig5_maps.png" alt="Map of predicted soil organic matter and map of kriging standard deviation">
+        <figcaption><b>Figure 5.</b> Left, SOM predicted by ordinary kriging (estimated nugget), with the 4 % and 8 % contours. Right, kriging standard deviation. Black dots = the 153 samples. 40 m cells; area limited to 250 m from the samples.</figcaption></figure>
+      </section>
+
+      <section id="cs-discussion">
+        <h2>Discussion: what I take from it</h2>
+        <div class="two">
+          <div>
+            <h3 style="margin-top:0">What the project shows</h3>
+            <p>Geostatistics alone exploits proximity, and it runs out of breath as soon as you move away from the samples. A covariate that carries the physical process, here the distance to the river, does most of the work, and kriging the residuals recovers the remaining local structure. The right model depends on the question: interpolating between dense samples, or predicting poorly sampled zones.</p>
+            <p>Spatial validation proved essential: random validation flattered kriging alone by 27 %. And checking the calibration of the uncertainty is how I found a default setting I had never chosen.</p>
+            <h3>Limitations</h3>
+            <p>These are exercise data from a Dutch floodplain. 153 points are few to separate the Random Forest from regression kriging. The ordinary-kriging variogram is fitted on all the data. The distribution is skewed and I did not test a transformation (a log transform, for instance). And the anisotropy is described, not modelled.</p>
+          </div>
+          <div>
+            <h3 style="margin-top:0">From organic matter to soil carbon</h3>
+            <p>Organic matter is not organic carbon. With the conventional 0.58 factor, the mean measured SOM corresponds to about 4.3 % organic carbon; that factor is itself debated (Pribyl, 2010) and deserves local calibration. To get a stock (t C/ha), you also need bulk density, horizon thickness and coarse fragments, which this dataset does not contain.</p>
+            <p>The approach, however, transfers directly to soil carbon monitoring (MRV): spatially balanced sampling, covariates from remote sensing and terrain, spatial validation, and uncertainty that is checked rather than assumed.</p>
+            <h3>Next steps</h3>
+            <p>Add a digital elevation model and Sentinel-2 indices as continuous layers to map with regression kriging; test anisotropic kriging aligned on the river; apply the pipeline to Moroccan soil organic carbon data with bulk density to estimate stocks.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="cs-files">
+        <h2>Files &amp; code</h2>
+        <p>The complete package holds the script, the raw data, result tables, GIS grids (ESRI ASCII, open them in QGIS with EPSG:28992), the figures and a Google Earth Engine script for the study-area imagery. The analysis takes about 40 seconds.</p>
+        <div class="row"><a class="btn btn-dark" id="zipBtn" href="downloads/soil-om-mapping/soil_om_mapping_project.zip" download="soil_om_mapping_project.zip" data-dl>Download everything (.zip) <span class="arr" aria-hidden="true">↓</span></a></div>
+        <p class="status" id="dlmsg" aria-live="polite" style="color:var(--blue)"></p>
+        <div class="files" id="files"></div>
+        <h3>Run it</h3>
+        <pre id="cmd">pip install -r requirements.txt
+python code/soil_om_mapping.py data/meuse.txt .</pre>
+        <div class="row"><button class="small-btn dk" id="copyCmd">Copy the commands</button><button class="small-btn dk" id="copyPy">Copy the full script</button></div>
+        <details style="margin-top:16px"><summary style="cursor:pointer;font:600 15px Outfit,sans-serif">Show the full Python script</summary><pre id="py">Loading the script…</pre></details>
+        <p style="font-size:14px;color:var(--muted);margin-top:14px">Versions: Python 3.13, NumPy 2.5.3, pandas 3.0.5, SciPy 1.16.3, Matplotlib 3.11.2, scikit-learn 1.9.1, scikit-gstat 1.0.27, PyKrige 1.7.3.</p>
+      </section>
+
+      <section id="cs-refs">
+        <h2>References</h2>
+        <ul class="refs">
+          <li>Breiman, L. (2001). Random Forests. <em>Machine Learning</em>, 45, 5–32. <a href="https://doi.org/10.1023/A:1010933404324" target="_blank" rel="noopener">doi:10.1023/A:1010933404324</a></li>
+          <li>Hengl, T., Heuvelink, G. B. M. &amp; Rossiter, D. G. (2007). About regression-kriging: from equations to case studies. <em>Computers &amp; Geosciences</em>, 33, 1301–1315. <a href="https://doi.org/10.1016/j.cageo.2007.05.001" target="_blank" rel="noopener">doi:10.1016/j.cageo.2007.05.001</a></li>
+          <li>Mälicke, M. (2022). SciKit-GStat 1.0: a SciPy-flavored geostatistical variogram estimation toolbox written in Python. <em>Geoscientific Model Development</em>, 15, 2505–2532. <a href="https://doi.org/10.5194/gmd-15-2505-2022" target="_blank" rel="noopener">doi:10.5194/gmd-15-2505-2022</a></li>
+          <li>Pebesma, E. J. (2004). Multivariable geostatistics in S: the gstat package. <em>Computers &amp; Geosciences</em>, 30, 683–691. <a href="https://doi.org/10.1016/j.cageo.2004.03.012" target="_blank" rel="noopener">doi:10.1016/j.cageo.2004.03.012</a></li>
+          <li>Pribyl, D. W. (2010). A critical review of the conventional SOC to SOM conversion factor. <em>Geoderma</em>, 156, 75–83. <a href="https://doi.org/10.1016/j.geoderma.2010.02.003" target="_blank" rel="noopener">doi:10.1016/j.geoderma.2010.02.003</a></li>
+          <li>Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography</em>, 40, 913–929. <a href="https://doi.org/10.1111/ecog.02881" target="_blank" rel="noopener">doi:10.1111/ecog.02881</a></li>
+          <li>Data: the <em>meuse</em> dataset distributed with the R package <code>sp</code> (original survey: Rikken &amp; Van Rijn, 1993, field report, Utrecht University).</li>
+        </ul>
+        
+      </section>
+      <div class="pnav" style="margin-top:2rem"><a class="btn btn-line-dark" href="maize-fusarium.html">← Maize fusarium</a><a class="btn btn-dark" href="argan-yield.html">Next: SIG-ARGANE <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><span class="brand" style="color:#fff"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></span><p style="margin-top:.9rem;max-width:40ch">Agronomist engineer, data science in agriculture.</p></div>
+    <div><h4>Projects</h4><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="argan-yield.html">SIG-ARGANE argan yield</a></div>
+    <div><h4>Contact</h4><a href="mailto:marouanjebrouni839@gmail.com">marouanjebrouni839@gmail.com</a><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#">Back to top ↑</a></div>
+    <div class="base"><span>© Marouan Jebrouni</span><span>Data: meuse dataset (R package sp) · Satellite: Sentinel-2 cloudless by EOX (Copernicus data)</span></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/soil.js"></script>
+</body>
+</html>
