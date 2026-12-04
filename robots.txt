@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://marouanjebrouni.github.io/sitemap.xml
