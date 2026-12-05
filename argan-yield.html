@@ -8,11 +8,10 @@
 <link rel="canonical" href="https://marouanjebrouni.github.io/argan-yield.html">
 <meta property="og:title" content="SIG-ARGANE: estimating argan yield across the argan forest">
 <meta property="og:description" content="Field records, a one-hectare grid, weather interpolation, Sentinel-2 indices and a reproducible Python modelling chain.">
-<meta property="og:image" content="https://marouanjebrouni.github.io/assets/argan/zone_map.jpg">
+<meta property="og:image" content="https://marouanjebrouni.github.io/assets/argan/zone_study.jpg">
 <meta name="theme-color" content="#0a1114">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
 .phase{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1rem;align-items:center;padding:.9rem 1rem;border-radius:.8rem;margin-bottom:.6rem;background:var(--night2);border:1px solid #22343a}
@@ -51,40 +50,40 @@
 <a class="skip" href="#video">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></a>
-    <nav class="nav" aria-label="Main"><a href="index.html#about">Who am I</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
-    <a class="btn btn-light cta" href="index.html#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+    <a class="brand" href="./" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="./#about">About</a><a href="./#expertise">Expertise</a><a href="./#projects" aria-current="page">Projects</a><a href="./#results">Results</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav>
+    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
   </div>
 </header>
 <div class="overlay" id="overlay" role="dialog" aria-label="Menu">
   <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
-  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="index.html#contact">Contact</a>
+  <a class="big" href="./">Home</a><a class="big" href="./#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="./#contact">Contact</a>
 </div>
 
 <main>
 <section class="phero">
   <i class="bggrid" aria-hidden="true"></i>
   <div class="wrap">
-    <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>SIG-ARGANE</span></div>
+    <div class="crumb"><a href="./#projects">Projects</a><span>/</span><span>SIG-ARGANE</span></div>
     <div class="grid">
       <div>
         <span class="stepno">PROJECT 03 · GIS · DATA ENGINEERING · ML</span>
         <h1>SIG-ARGANE: estimating argan yield across the argan forest</h1>
-        <p class="lead">How much fruit will an argan stand produce? I built the geospatial chain behind a yield model for the whole argan forest: field records, a one-hectare grid, weather and Sentinel-2 variables for every plot, and a reproducible Python modelling pipeline.</p>
+        <p class="lead">How much fruit will an argan stand produce? I built the geospatial chain behind a yield model for the whole argan forest: field records, a one-hectare grid, weather and Sentinel-2 variables for every plot, and a reproducible Python modelling pipeline tested on 100 random splits.</p>
         <div class="stats">
           <div><b>1,941</b><span>plot × year observations</span></div><div><b>315</b><span>monitoring plots</span></div><div><b>1.26 M</b><span>one-hectare cells</span></div>
           <div><b>6</b><span>weather stations</span></div><div><b>84</b><span>Sentinel-2 images</span></div><div><b>314</b><span>explanatory variables</span></div>
         </div>
         <div class="row" style="margin-top:1.6rem"><a class="btn btn-teal" href="#video">Watch the workflow <span class="arr" aria-hidden="true">▶</span></a><a class="btn btn-line" href="#pipeline">See the pipeline</a></div>
       </div>
-      <div class="pmedia" style="background:#f7f3ea;aspect-ratio:1583/1514"><img src="assets/argan/zone_map.jpg" alt="The argan forest as a one-hectare grid, with Sentinel-2 tiles, weather stations and monitoring plots" style="object-fit:contain"><canvas data-anim="card" aria-hidden="true"></canvas><span class="cap" style="color:#fff">1-HA GRID · 7 SENTINEL-2 TILES · 6 STATIONS</span></div>
+      <div class="pmedia" style="aspect-ratio:1020/1120"><img src="assets/argan/zone_study.jpg" alt="The argan forest on Sentinel-2 imagery: one-hectare grid, Sentinel-2 tiles, weather stations and the 315 monitoring plots"><canvas data-anim="card" aria-hidden="true"></canvas><span class="cap" style="color:#fff">SENTINEL-2 · 1-HA GRID · 315 PLOTS</span></div>
     </div>
   </div>
 </section>
 
 <nav class="pnavbar" aria-label="Sections"><div class="wrap">
-  <a href="#video">Video</a><a href="#pipeline">Pipeline</a><a href="#sources">Data sources</a><a href="#grid">One-hectare grid</a><a href="#weather">Weather</a><a href="#sentinel">Sentinel-2</a><a href="#dataset">Dataset</a><a href="#chain">Modelling chain</a><a href="#twostage">Two-stage model</a>
+  <a href="#video">Video</a><a href="#pipeline">Pipeline</a><a href="#sources">Data sources</a><a href="#grid">One-hectare grid</a><a href="#weather">Weather</a><a href="#sentinel">Sentinel-2</a><a href="#dataset">Dataset</a><a href="#chain">Modelling chain</a><a href="#results">Results</a>
 </div></nav>
 
 <section class="sec night" id="video">
@@ -100,8 +99,8 @@
     <div class="head"><div><span class="label">Methodology</span><h2>Seven steps, one dataset, one chain.</h2></div><p>Click a step to jump to it.</p></div>
     <div class="rail rv" style="--n:7">
       <a class="st" href="#sources"><span class="dot"></span><div class="th" style="background:#fbf8f1"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#fbf8f1"/><g fill="#2f6b4a"><circle cx="30" cy="40" r="13"/><circle cx="62" cy="34" r="16"/><circle cx="92" cy="44" r="12"/></g><g stroke="#7a5230" stroke-width="4"><path d="M30 52v20M62 50v22M92 56v16"/></g><g fill="#c8871a"><circle cx="58" cy="30" r="2.5"/><circle cx="67" cy="38" r="2.5"/><circle cx="27" cy="38" r="2.5"/></g></svg></div><b>Field records</b><span>Sample trees, kg of fruit per tree</span></a>
-      <a class="st" href="#grid"><span class="dot"></span><div class="th"><img src="assets/argan/zone_map.jpg" alt="" loading="lazy" style="object-fit:cover;object-position:40% 45%"></div><b>1-ha grid</b><span>7 tiles, 1.26 M cells, 14 attributes</span></a>
-      <a class="st" href="#grid"><span class="dot"></span><div class="th"><img src="assets/argan/thematic_vars.jpg" alt="" loading="lazy" style="object-fit:cover;object-position:0 0"></div><b>Spatial join</b><span>Each plot to its representative cell</span></a>
+      <a class="st" href="#grid"><span class="dot"></span><div class="th"><img src="assets/argan/zone_study.jpg" alt="" loading="lazy" style="object-fit:cover;object-position:40% 45%"></div><b>1-ha grid</b><span>7 tiles, 1.26 M cells, 14 attributes</span></a>
+      <a class="st" href="#grid"><span class="dot"></span><div class="th"><img src="assets/argan/th_alt.jpg" alt="" loading="lazy" style="object-fit:cover;object-position:40% 40%"></div><b>Spatial join</b><span>Each plot to its representative cell</span></a>
       <a class="st" href="#weather"><span class="dot"></span><div class="th" style="background:#fbf8f1"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#fbf8f1"/><g stroke="#b4532a"><path d="M60 46L22 22M60 46L98 18M60 46L104 62M60 46L30 78M60 46L74 84" stroke-width="1.5"/><path d="M60 46L22 22" stroke-width="5" opacity=".7"/></g><g fill="#b4532a"><path d="M22 14l6 10h-12z"/><path d="M98 10l6 10h-12z"/><path d="M104 54l6 10h-12z"/><path d="M30 70l6 10h-12z"/><path d="M74 76l6 10h-12z"/></g><circle cx="60" cy="46" r="7" fill="#2f6b4a"/></svg></div><b>Weather by IDW</b><span>6 stations → 120 variables</span></a>
       <a class="st" href="#sentinel"><span class="dot"></span><div class="th" style="background:#0d1a1f"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#0d1a1f"/><rect x="20" y="18" width="80" height="54" fill="#1a9850" opacity=".25"/><g fill="#66bd63"><rect x="24" y="22" width="10" height="10"/><rect x="36" y="22" width="10" height="10" fill="#d9ef8b"/><rect x="48" y="22" width="10" height="10" fill="#1a9850"/><rect x="60" y="34" width="10" height="10" fill="#fee08b"/><rect x="72" y="34" width="10" height="10"/><rect x="84" y="46" width="10" height="10" fill="#1a9850"/><rect x="36" y="46" width="10" height="10" fill="#a6d96a"/><rect x="48" y="58" width="10" height="10" fill="#d9ef8b"/></g></svg></div><b>Sentinel-2</b><span>84 images → 180 variables</span></a>
       <a class="st" href="#dataset"><span class="dot"></span><div class="th" style="background:#0d1a1f"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#0d1a1f"/><g transform="translate(8 36)"><rect width="3" height="18" fill="#5b6b70"/><rect x="3" width="5" height="18" fill="#8a6036"/><rect x="8" width="28" height="18" fill="#7fa7dc"/><rect x="36" width="12" height="18" fill="#2e509e"/><rect x="48" width="40" height="18" fill="#97c98a"/><rect x="88" width="16" height="18" fill="#2c7a3f"/></g><text x="60" y="72" fill="#cfe0e2" font-size="9" text-anchor="middle" font-family="monospace">322 columns</text></svg></div><b>Dataset</b><span>1,941 rows × 322 columns</span></a>
@@ -123,12 +122,16 @@
     <div class="head"><div><span class="stepno">STEP 02–03 · ONE-HECTARE GRID &amp; SPATIAL JOIN</span><h2>The forest as 1.26 million one-hectare cells.</h2></div>
       <p>One grid per Sentinel-2 tile (MGRS, seven tiles), 100 × 100 m cells in UTM zone 29N, each carrying 14 thematic attributes. Every sample tree is joined to the cell it falls in (QGIS, point in polygon); when a plot's trees spread over several cells, the cell holding the most trees represents the plot.</p></div>
     <div class="grid2" style="align-items:start">
-      <figure class="fig rv"><img src="assets/argan/zone_map.jpg" alt="Study zone: one-hectare grid of the argan forest, Sentinel-2 tile footprints, weather stations and monitoring plots" loading="lazy" style="background:#fbf8f1">
-        <figcaption>The grid of the argan forest (aggregated to 1 km² for display), the seven Sentinel-2 tiles (dashed), the six weather stations (triangles) and the monitoring plots, coloured by sector. Map from my project report.</figcaption></figure>
+      <figure class="fig rv"><img src="assets/argan/zone_study.jpg" alt="Study zone on Sentinel-2 imagery: one-hectare grid of the argan forest, Sentinel-2 tile footprints, weather stations and monitoring plots" loading="lazy">
+        <figcaption>The one-hectare grid of the argan forest (green, 1.26 million cells) over a Sentinel-2 cloudless mosaic, the seven Sentinel-2 tiles, the six weather stations (triangles) and the 315 monitoring plots coloured by sector.</figcaption></figure>
       <div class="rv d1">
-        <div class="thv"><span>Altitude (m)</span><span>Slope (°)</span><span>Argan cover (%)</span><span>Density (trees/ha)</span></div>
-        <img src="assets/argan/thematic_vars.jpg" alt="Four thematic variables mapped over the grid: altitude, slope, argan cover and tree density" loading="lazy" style="border-radius:.8rem;border:1px solid var(--line)">
-        <p style="font-size:.86rem;color:var(--muted);margin-top:.6rem">Four of the 14 attributes carried by every cell (means per km²). The others include aspect, distance to the ocean, forest stratum, bioclimatic stage, geomorphology, soil type and the attached weather station.</p>
+        <div class="thg">
+          <figure><img src="assets/argan/th_alt.jpg" alt="Altitude over the argan grid" loading="lazy"><figcaption><b>Altitude</b><i style="background:linear-gradient(90deg,#1d4d3a,#52824a,#9fa768,#bf9861,#bd835a,#f2e6d8)"></i><span>0</span><span>1,600 m</span></figcaption></figure>
+          <figure><img src="assets/argan/th_slope.jpg" alt="Slope over the argan grid" loading="lazy"><figcaption><b>Slope</b><i style="background:linear-gradient(90deg,#0b1d3a,#31357e,#81448f,#ca6474,#f29d5c,#fbe7a0)"></i><span>0</span><span>40°</span></figcaption></figure>
+          <figure><img src="assets/argan/th_cover.jpg" alt="Argan cover over the grid" loading="lazy"><figcaption><b>Argan cover</b><i style="background:linear-gradient(90deg,#f3efd5,#c7dd99,#84bf6d,#459951,#1b6e3c,#0b3d22)"></i><span>0</span><span>60 %</span></figcaption></figure>
+          <figure><img src="assets/argan/th_dens.jpg" alt="Tree density over the grid" loading="lazy"><figcaption><b>Tree density</b><i style="background:linear-gradient(90deg,#22163d,#374487,#347e9b,#55b287,#a3d771,#f4f08c)"></i><span>0</span><span>120 trees/ha</span></figcaption></figure>
+        </div>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:.6rem">Four of the 14 attributes carried by every cell, mapped from the project grid (cell values averaged over 250 m for display). The others include aspect, distance to the ocean, forest stratum, bioclimatic stage, geomorphology, soil type and the attached weather station.</p>
         <div class="grid2" style="gap:.7rem;margin-top:1.2rem">
           <div class="card"><h3>1,257,293 cells</h3><p>Seven grids merged into one GeoPackage (no Shapefile field-name limits).</p></div>
           <div class="card"><h3>Checked join</h3><p>Trees left without a cell are inspected one by one before being set aside.</p></div>
@@ -146,11 +149,13 @@
       <div class="idw rv"><svg id="idwSvg" viewBox="0 0 560 380" role="img" aria-label="Inverse distance weighting between a plot and six stations"></svg>
         <div class="ctl"><label>power p <input type="range" id="idwP" min="1" max="4" step="0.5" value="3"></label><b id="idwPv" style="color:var(--rust)">p = 3</b><span id="idwTop"></span></div>
         <p style="font-size:.8rem;color:var(--muted);margin:.5rem 0 0">Illustrative distances. w<sub>i</sub> = (1/d<sub>i</sub><sup>p</sup>) / Σ (1/d<sub>j</sub><sup>p</sup>); a station without data that month has its weight redistributed.</p></div>
-      <div class="rv d1"><div class="vid" style="background:#fbf8f1"><video src="assets/argan/idw_animation.mp4" muted loop playsinline preload="metadata" data-auto="1" aria-label="Animation of the interpolation weights from the six stations to one plot and the resulting annual rainfall surface"></video></div>
-        <p style="font-size:.86rem;color:var(--muted);margin-top:.6rem">My animation of the method on the real network: weights from the six stations to one plot in the north, then the mean annual rainfall interpolated over the argan forest.</p>
+      <div class="rv d1"><div class="wxsw" id="wxsw">
+          <div class="tabs"><button type="button" class="on" data-k="RR" data-l="Annual rainfall" data-u="101 – 192 mm" data-g="#fff7e6,#d2ecc8,#77cac2,#3593b9,#1d5198,#081d58">Rainfall</button><button type="button" data-k="TXMOYM" data-l="Maximum temperature" data-u="22.1 – 29.8 °C" data-g="#ffffcc,#fee187,#fdab53,#f35f2f,#cf151e,#800026">Max. temp.</button><button type="button" data-k="TNMOYM" data-l="Minimum temperature" data-u="13.9 – 16.6 °C" data-g="#313695,#4168ae,#82b1d4,#ccdcc5,#fcc981,#f46d43">Min. temp.</button><button type="button" data-k="HUMXMM" data-l="Maximum humidity" data-u="82.9 – 90.8 %" data-g="#f7fcf0,#d5eece,#9bd8c4,#5bb2c2,#247db2,#084081">Max. humidity</button><button type="button" data-k="HUMNMM" data-l="Minimum humidity" data-u="32.3 – 63.3 %" data-g="#fff7f3,#fdcfca,#f98dad,#da3f93,#9a017a,#49006a">Min. humidity</button></div>
+          <div class="map"><img id="wxImg" src="assets/argan/wx_RR.jpg" alt="Annual rainfall interpolated over the argan forest" loading="lazy"><div class="leg"><b id="wxL">Annual rainfall</b><i id="wxG" style="background:linear-gradient(90deg,#fff7e6,#d2ecc8,#77cac2,#3593b9,#1d5198,#081d58)"></i><span id="wxU">101 – 192 mm</span></div></div></div>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:.6rem">The five quantities interpolated over every cell of the argan forest by inverse distance weighting (power 3) from the six stations (triangles), multi-year means. Each plot receives these values month by month and season by season.</p>
         <div class="grid2" style="gap:.7rem;margin-top:1rem">
           <div class="card"><h3>85 + 35 variables</h3><p>Year N-1 (monthly and seasonal) and the start of harvest year N, January to May.</p></div>
-          <div class="card"><h3>5 quantities</h3><p>Rainfall, mean and maximum temperature, mean and maximum humidity.</p></div>
+          <div class="card"><h3>5 quantities</h3><p>Rainfall, maximum and minimum temperature, maximum and minimum humidity.</p></div>
         </div></div>
     </div>
   </div>
@@ -160,7 +165,17 @@
   <div class="wrap">
     <div class="head"><div><span class="stepno">STEP 05 · SENTINEL-2 VARIABLES</span><h2>84 images, 10 indices, 6 statistics, 3 periods.</h2></div>
       <p>Sentinel-2 Level-2A images over the seven tiles, in spring and summer, processed with Orfeo ToolBox and Python scripts, then summarised over the 100 pixels of each one-hectare cell and averaged over the plot's trees.</p></div>
-    <div class="flow rv" id="s2flow"></div>
+    <div class="s2zoom rv">
+      <figure><img src="assets/argan/s2_tile.jpg" alt="Sentinel-2 tile 29RMP over the south-west of the argan forest, true colour" loading="lazy"><figcaption><b>The tile</b><span>110 × 110 km, true colour</span></figcaption></figure>
+      <figure><img src="assets/argan/s2_mid.jpg" alt="Zoom on a part of the tile at 10 m resolution" loading="lazy"><figcaption><b>The landscape</b><span>10 m pixels</span></figcaption></figure>
+      <figure><img src="assets/argan/s2_close_tc.jpg" alt="Close-up with one one-hectare cell outlined" loading="lazy"><figcaption><b>One cell</b><span>100 pixels per hectare</span></figcaption></figure>
+      <figure><img src="assets/argan/s2_close_ndvi.jpg" alt="The same close-up as NDVI" loading="lazy"><figcaption><b>One index</b><span>NDVI, pixel by pixel</span></figcaption></figure>
+    </div>
+    <div class="s2ix rv">
+      <figure><img src="assets/argan/s2_ix_NDVI.jpg" alt="NDVI" loading="lazy"><figcaption>NDVI</figcaption></figure><figure><img src="assets/argan/s2_ix_GNDVI.jpg" alt="GNDVI" loading="lazy"><figcaption>GNDVI</figcaption></figure><figure><img src="assets/argan/s2_ix_SAVI.jpg" alt="SAVI" loading="lazy"><figcaption>SAVI</figcaption></figure><figure><img src="assets/argan/s2_ix_SeLI.jpg" alt="SeLI" loading="lazy"><figcaption>SeLI</figcaption></figure><figure><img src="assets/argan/s2_ix_MTCI.jpg" alt="MTCI" loading="lazy"><figcaption>MTCI</figcaption></figure><figure><img src="assets/argan/s2_ix_TNDVI.jpg" alt="TNDVI" loading="lazy"><figcaption>TNDVI</figcaption></figure>
+    </div>
+    <p style="font-size:.86rem;color:var(--muted);margin:.7rem 0 0">A real Sentinel-2 Level-2A scene of tile 29RMP (March 2024), from the whole tile down to one one-hectare cell, then six of the ten indices computed on the same close-up. Each index is summarised over the cell's 100 pixels.</p>
+    <div class="flow rv" id="s2flow" style="margin-top:2rem"></div>
     <div class="grid2" style="margin-top:2rem;align-items:start">
       <div class="rv"><h3 style="font-size:1.1rem;margin-bottom:.7rem">The ten indices</h3><div class="chips2" id="s2idx"></div>
         <h3 style="font-size:1.1rem;margin:1.2rem 0 .7rem">Six statistics per cell</h3><div class="chips2"><span>mean</span><span>standard deviation</span><span>median</span><span>variance</span><span>kurtosis</span><span>skewness</span></div></div>
@@ -179,7 +194,7 @@
     <div class="grid3" style="margin-top:2rem">
       <div class="card rv"><h3>Quality control first</h3><p>An audit step checks types, ranges and missing values, and changes nothing; out-of-range indices are flagged, zeros in Sentinel-2 become missing values.</p></div>
       <div class="card rv d1"><h3>No temporal leakage</h3><p>The anticipated model may use nothing from the harvest year. The code checks this twice and stops if such a variable appears.</p></div>
-      <div class="card rv d2"><h3>Documented limits</h3><p>Earlier and later Sentinel-2 extractions, very many zero yields: each known limit is examined by a dedicated scenario.</p></div>
+      <div class="card rv d2"><h3>Documented limits</h3><p>Every known limit of the data, such as the dates of the satellite extractions, is written down and tested before the results are read.</p></div>
     </div>
   </div>
 </section>
@@ -192,7 +207,7 @@
     <div class="grid2" style="margin-top:2rem;align-items:center">
       <div class="rv"><h3 style="font-size:1.2rem;color:#fff;margin-bottom:.6rem">Boruta: keep only what beats noise</h3>
         <p style="color:#b9c2c5">Every column is copied and shuffled into a "shadow". A 500-tree forest is grown; a variable scores a hit each time its importance beats the best shadow. After up to 10,000 iterations a binomial test (α = 0.01, Bonferroni) confirms or rejects each variable, separately for the two models.</p>
-        <p style="color:#b9c2c5">The selection is then stress-tested on 100 to 250 random splits of plots and years, and about forty configurations are compared: data filters, progressive validation by campaign, and the two-stage model below.</p></div>
+        <p style="color:#b9c2c5">The selected variables are then tested on 100 random 60 / 40 splits of the observations, and the split with the best validation score is kept for the final model.</p></div>
       <div class="rv d1" style="background:var(--night2);border:1px solid #22343a;border-radius:var(--r);padding:1.1rem">
         <div class="flow" style="gap:.4rem">
           <div class="fx" style="background:#0d1a1f;border-color:#2c4249"><b style="color:#fff">Variables X</b><span>one observation per row</span></div><span class="ar" aria-hidden="true">→</span>
@@ -211,11 +226,17 @@
   </div>
 </section>
 
-<section class="sec" id="twostage">
+<section class="sec" id="results">
   <div class="wrap">
-    <div class="head"><div><span class="stepno">VARIANT · TWO-STAGE MODEL</span><h2>Will the plot produce? Then how much?</h2></div>
-      <p>Many observations have a zero yield, while the others range from a few hundred grams to over 100 kg per tree. A single regression forest has to answer two different questions at once, so I split them.</p></div>
-    <div class="stage2 rv" id="stage2"></div>
+    <div class="head"><div><span class="stepno">RESULTS</span><h2>Weather leads, one variable in five is kept, R² = 0.55 on validation.</h2></div>
+      <p>Three outputs of the modelling chain for the adjusted model: what structures the data, what the model keeps, and how well it predicts on observations it has not seen.</p></div>
+    <div class="resfig rv"><div class="rh"><b>Principal component analysis</b><span>The first two axes explain 59 % of the variance. Both are driven by weather: the maximum temperature and minimum humidity of the previous year, and the spring temperatures.</span></div>
+      <img src="assets/argan/res_pca.png" alt="PCA: explained variance per axis and the observations on the first two axes with the strongest variables" loading="lazy"></div>
+    <div class="resfig rv"><div class="rh"><b>Boruta selection</b><span>Of 310 candidate variables, 64 beat the best shuffled shadow consistently and are confirmed, 2 stay tentative and 244 are rejected. Each bar is the range of a variable's importance over the iterations.</span></div>
+      <img src="assets/argan/res_boruta.png" alt="Boruta: importance range of the 310 candidate variables, sorted, coloured by decision" loading="lazy"></div>
+    <div class="resfig rv"><div class="rh"><b>100 random splits</b><span>Each point is a Random Forest trained on 60 % of the observations and scored on the other 40 %. The best split reaches R² = 0.55 on validation, and the same model reaches R² = 0.75 on all the observations.</span></div>
+      <img src="assets/argan/res_iters.png" alt="Validation R² of 100 random 60/40 splits, with the best split highlighted" loading="lazy"></div>
+    <div class="stats rv" style="margin-top:1.6rem"><div><b>0.55</b><span>best validation R²</span></div><div><b>0.75</b><span>R² on all the data</span></div><div><b>64</b><span>variables confirmed</span></div></div>
     <div class="note" style="margin-top:2rem">This is institutional work for ANDZOA, Morocco's agency for oasis and argan zones: the data, code and outputs belong to the agency and are not distributed. This page shows the method and the data engineering; I am happy to discuss the modelling in more detail in an interview.</div>
     <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="soil-organic-matter.html">← Soil organic matter mapping</a><a class="btn btn-dark" href="maize-fusarium.html">Next: maize fusarium <span class="arr" aria-hidden="true">→</span></a></div>
   </div>

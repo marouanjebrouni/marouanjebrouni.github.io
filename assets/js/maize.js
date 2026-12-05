@@ -92,8 +92,8 @@ $('#idxChips').innerHTML = IDX.map(k => `<span class="${KEEP.has(k) ? 'hot' : ''
 
 /* ground-truth steps */
 const TS = [['S2','Flag suspect zones','Sentinel-2 indices (10 m) before each flight point to stressed areas.','#00a7e1'],['900','Delimit blocks','900 m² blocks, presumed healthy or potentially affected.','#59b784'],
-  ['15','Sample plants','100 m² sub-blocks, ≈ 15 plants each on a grid, scored visually.','#c8871a'],['LAB','Confirm in the lab','Stem and root fragments: Fusarium isolated on PDA, spores checked under the microscope.','#b4532a']];
-$('#truthSteps').innerHTML = TS.map(([ic, h, p, c], i) => `<div class="card"><span class="ic" style="background:${c};color:#fff">${ic}</span><span class="mono-t" style="color:var(--muted)">0${i + 1}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+  ['15','Examine plants','100 m² sub-blocks, ≈ 15 plants each on a grid, each scored for symptoms.','#c8871a'],['30%','Label the sub-block','Diseased when at least 30 % of its plants show symptoms, otherwise healthy.','#b4532a']];
+$('#truthSteps').innerHTML = TS.map(([ic, h, p, c], i) => `<div class="card"><span class="ic" style="background:${c};color:#fff">${ic}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 /* class balance */
 (() => { const s = $('#balance'), D = [['V6',47.8],['V10',49.0],['VT',49.0],['R1',49.1]], W = 520, H = 200, L = 46, R = 10, bw = (W - L - R) / 4;

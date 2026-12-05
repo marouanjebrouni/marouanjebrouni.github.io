@@ -59,8 +59,13 @@ $('#phases').innerHTML = PH.map(([n, h, steps]) => `<div class="phase"><b><small
 reveal($('#phases'), () => $$('#phases .sbox').forEach((b, i) => setTimeout(() => b.classList.add('on'), REDUCE ? 0 : i * 140)));
 if (REDUCE) $$('#phases .sbox').forEach(b => b.classList.add('on'));
 
-/* two-stage model */
-const S2 = [['input','#5b6b70','Observation','Plot × year, with its selected variables (about 65 for the adjusted model).'],['probability','#2e509e','Stage 1 · classification','Is the plot productive (yield > 0)? Random Forest or XGBoost gives a probability P.'],
-  ['quantity','#2f6b4a','Stage 2 · regression','Trained only on productive observations: how much, ŷ₊ in kg per tree.'],['combination','#c8871a','Stage 3 · final estimate','Threshold rule (ŷ = ŷ₊ if P ≥ 0.5, else 0) or expectation ŷ = P × ŷ₊.']];
-$('#stage2').innerHTML = S2.map(([k, c, h, p]) => `<div><span class="k" style="background:${c}">${k}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+/* weather maps: five quantities, auto-cycling */
+(() => { const box = $('#wxsw'); if (!box) return; const bs = [...box.querySelectorAll('.tabs button')], img = $('#wxImg');
+  bs.forEach(b => { const p = new Image(); p.src = `assets/argan/wx_${b.dataset.k}.jpg`; });
+  let cur = 0, timer = null, user = false;
+  const show = i => { cur = i; const b = bs[i]; bs.forEach(x => x.classList.toggle('on', x === b)); img.style.opacity = 0;
+    setTimeout(() => { img.src = `assets/argan/wx_${b.dataset.k}.jpg`; img.alt = b.dataset.l + ' interpolated over the argan forest'; $('#wxL').textContent = b.dataset.l; $('#wxU').textContent = b.dataset.u; $('#wxG').style.background = `linear-gradient(90deg,${b.dataset.g})`; img.style.opacity = 1; }, REDUCE ? 0 : 260); };
+  bs.forEach((b, i) => b.addEventListener('click', () => { user = true; clearInterval(timer); show(i); }));
+  if (!REDUCE) reveal(box, () => { timer = setInterval(() => { if (!user && !document.hidden) show((cur + 1) % bs.length); }, 3200); });
+})();
 })();

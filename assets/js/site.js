@@ -184,8 +184,46 @@ const ce = $('#copyEmail'); if (ce) ce.addEventListener('click', e => copyText('
 
 /* canvases declared in HTML */
 $$('canvas[data-anim]').forEach((c, i) => addAnim(c, ANIM[c.dataset.anim], {seed: i}));
-const hp = $('#heroPhoto'), hc = $('#heroScan');
-if (hp && hc) { const go = () => addAnim(hc, heroScan(hp)); hp.complete && hp.naturalWidth ? go() : hp.addEventListener('load', go, {once: true}); }
+/* ---------- hero: slideshow revealed through a rotating transparent "J" (pixel-scan filter on the portrait slide) ---------- */
+function heroShow(cv){
+  const SL = [{src: 'assets/img/hero_me.jpg', fx: .78, fy: .08, scan: true}, {src: 'assets/img/hero_canopy.jpg', fx: .5, fy: .5}, {src: 'assets/img/hero_drone.jpg', fx: 0, fy: .28, z: 1.5}, {src: 'assets/img/hero_seed.jpg', fx: .62, fy: .5}];
+  SL.forEach(s => { s.img = new Image(); s.img.decoding = 'async'; s.img.src = s.src; });
+  const ctx = cv.getContext('2d'), off = document.createElement('canvas'), ox = off.getContext('2d'), dotsEl = $('#heroDots');
+  let W = 0, H = 0, dpr = 1; const rs = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = off.width = Math.round(W * dpr); cv.height = off.height = Math.round(H * dpr); };
+  rs(); window.addEventListener('resize', rs);
+  const DUR = 7.5, TR = 1.7; let cur = 0, nxt = 1, t0 = performance.now() / 1000, force = null;
+  if (dotsEl) { dotsEl.innerHTML = SL.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join(''); [...dotsEl.children].forEach((b, i) => b.addEventListener('click', () => { if (i !== cur) { force = i; } })); }
+  const setDot = () => { if (!dotsEl) return; [...dotsEl.children].forEach((b, i) => { b.classList.remove('on'); if (i === cur) { void b.offsetWidth; b.style.setProperty('--dur', DUR + 's'); b.classList.add('on'); } }); };
+  setDot();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, ein = t => t * t * t;
+  let sx = null; // low-res pixels of the portrait slide for the scan filter
+  function cover(c, it, k){ const im = it.img; if (!im.naturalWidth) return null; const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (it.z || 1) * (1.02 + .07 * k), iw = im.naturalWidth * s, ih = im.naturalHeight * s, x = (W - iw) * it.fx, y = (H - ih) * it.fy; c.drawImage(im, x, y, iw, ih); return {s, x, y}; }
+  function scan(c, it, g, t){ const im = it.img; if (!im.naturalWidth || REDUCE) return; if (!sx) { const q = document.createElement('canvas'); q.width = Math.round(im.naturalWidth / 10); q.height = Math.round(im.naturalHeight / 10); const qx = q.getContext('2d', {willReadFrequently: true}); qx.drawImage(im, 0, 0, q.width, q.height); try { sx = {w: q.width, h: q.height, d: qx.getImageData(0, 0, q.width, q.height).data}; } catch (e) { sx = {w: 0}; } }
+    if (!sx.w) return; const cell = Math.max(12, Math.round(W / 70)), per = 8, p = (t % per) / per, x = W * (-0.1 + 1.3 * p), band = Math.max(180, W * .3), y0 = H * .28;
+    for (let cx = Math.floor((x - band) / cell) * cell; cx < x; cx += cell) { const f = 1 - (x - cx) / band; if (f <= 0 || cx < 0) continue;
+      for (let cy = Math.floor(y0 / cell) * cell; cy < H; cy += cell) { const ix = Math.floor(((cx + cell / 2 - g.x) / g.s) / 10), iy = Math.floor(((cy + cell / 2 - g.y) / g.s) / 10); if (ix < 0 || iy < 0 || ix >= sx.w || iy >= sx.h) continue;
+        const k = (iy * sx.w + ix) * 4, R = sx.d[k], G = sx.d[k + 1], B = sx.d[k + 2], S = R + G + B + 1, v = ((2 * G - R - B) / S + .08) / .42; c.fillStyle = NDVI(v, .5 * f * f); c.fillRect(cx + 1, cy + 1, cell - 2, cell - 2); } }
+    if (x > 0 && x < W) { c.fillStyle = 'rgba(200,255,245,.75)'; c.fillRect(x - 1, y0, 2, H - y0); } }
+  function J(c, cx, cy, size, rot){ c.save(); c.translate(cx, cy); c.rotate(rot); c.font = `800 ${size}px Outfit, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('J', 0, 0); c.restore(); }
+  function draw(now){ const T = now / 1000; let el = T - t0;
+    if (force !== null && el < DUR - TR) { nxt = force; force = null; t0 = T - (DUR - TR); el = DUR - TR; }
+    const p = REDUCE ? 0 : Math.max(0, Math.min(1, (el - (DUR - TR)) / TR));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05090b'; ctx.fillRect(0, 0, W, H);
+    const g = cover(ctx, SL[cur], Math.min(1, el / DUR)); if (g && SL[cur].scan) scan(ctx, SL[cur], g, T);
+    const jx = W * .42, jy = H * .52, js = H * .98;
+    if (p > 0) { ox.setTransform(dpr, 0, 0, dpr, 0, 0); ox.globalCompositeOperation = 'source-over'; ox.clearRect(0, 0, W, H); const g2 = cover(ox, SL[nxt], 0); if (g2 && SL[nxt].scan) scan(ox, SL[nxt], g2, T);
+      ox.globalCompositeOperation = 'destination-in'; ox.fillStyle = '#000'; const e = ease(p); J(ox, jx, jy, js * (1 + 18 * ein(p)), e * Math.PI * .5);
+      ctx.drawImage(off, 0, 0, W, H); if (p > .7) { ctx.globalAlpha = (p - .7) / .3; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cover(ctx, SL[nxt], 0); ctx.globalAlpha = 1; } }
+    // resting transparent J (rotates with the transition)
+    const ja = p > 0 ? Math.max(0, 1 - p * 3) : Math.min(1, el / 1.2); ctx.save(); ctx.globalAlpha = .16 * ja; ctx.fillStyle = '#ffffff'; J(ctx, jx, jy, js * (p > 0 ? 1 + 2 * ease(p) : 1), (p > 0 ? ease(p) : 0) * Math.PI * .5); ctx.globalAlpha = .38 * ja; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.save(); ctx.translate(jx, jy); ctx.font = `800 ${js}px Outfit, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (!(p > 0)) ctx.strokeText('J', 0, 0); ctx.restore(); ctx.restore();
+    if (p >= 1) { cur = nxt; nxt = (cur + 1) % SL.length; t0 = T; setDot(); }
+    if (!REDUCE) requestAnimationFrame(draw); }
+  const start = () => requestAnimationFrame(draw); (document.fonts && document.fonts.load) ? document.fonts.load('800 100px Outfit').then(start, start) : start();
+  if (REDUCE) SL[0].img.addEventListener('load', () => requestAnimationFrame(draw), {once: true});
+}
+const hcv = $('#heroCv'); if (hcv) heroShow(hcv);
+const pv = $('#playVid'), vm = $('#vmodal'), vp = $('#vplayer');
+if (pv && vm && vp) { const close = () => { vm.classList.remove('open'); vp.pause(); }; pv.addEventListener('click', () => { vm.classList.add('open'); vp.currentTime = 0; vp.play().catch(() => {}); }); $('#vclose').addEventListener('click', close); vm.addEventListener('click', e => { if (e.target === vm) close(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); }
 
 /* lazy videos: play only when visible */
 const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.dataset.auto === '1' && !REDUCE) v.play().catch(() => {}); } else if (!v.paused && v.dataset.auto === '1') v.pause(); }), {threshold: 0.25});

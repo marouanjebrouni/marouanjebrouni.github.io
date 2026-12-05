@@ -4,42 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detecting maize fusarium with drone multispectral imagery · Marouan Jebrouni</title>
-<meta name="description" content="From drone flights to a validated classifier: multispectral imaging (Altum-PT), band registration, 22 vegetation indices, lab-confirmed ground truth and machine learning to detect maize fusarium.">
+<meta name="description" content="From drone flights to a validated classifier: multispectral imaging (Altum-PT), band registration, 22 vegetation indices, field symptom scoring and machine learning to detect maize fusarium.">
 <link rel="canonical" href="https://marouanjebrouni.github.io/maize-fusarium.html">
 <meta property="og:title" content="Detecting maize fusarium with drone multispectral imagery">
 <meta property="og:description" content="Drone multispectral imaging and machine learning on a 25-hectare maize plot, from image collection to model.">
 <meta property="og:image" content="https://marouanjebrouni.github.io/assets/maize/c26_cir.jpg">
 <meta name="theme-color" content="#0a1114">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-solid="1">
 <a class="skip" href="#video">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></a>
-    <nav class="nav" aria-label="Main"><a href="index.html#about">Who am I</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
-    <a class="btn btn-light cta" href="index.html#contact">Get in touch <span class="arr" aria-hidden="true">→</span></a>
+    <a class="brand" href="./" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="./#about">About</a><a href="./#expertise">Expertise</a><a href="./#projects" aria-current="page">Projects</a><a href="./#results">Results</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav>
+    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
   </div>
 </header>
 <div class="overlay" id="overlay" role="dialog" aria-label="Menu">
   <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
-  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
+  <a class="big" href="./">Home</a><a class="big" href="./#projects">Projects</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="./#contact">Contact</a>
 </div>
 
 <main>
 <section class="phero">
   <i class="bggrid" aria-hidden="true"></i>
   <div class="wrap">
-    <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>Maize fusarium</span></div>
+    <div class="crumb"><a href="./#projects">Projects</a><span>/</span><span>Maize fusarium</span></div>
     <div class="grid">
       <div>
         <span class="stepno">PROJECT 01 · DRONE · MACHINE LEARNING</span>
         <h1>Detecting maize fusarium from a drone</h1>
-        <p class="lead">Can a multispectral camera see a fungal disease before the eye does? I flew a 25-hectare maize plot at four growth stages, built the image pipeline in Python and trained the classifiers against lab-confirmed ground truth.</p>
+        <p class="lead">Can a multispectral camera see a fungal disease before the eye does? A 25-hectare maize plot surveyed by drone at four growth stages, an image pipeline built in Python, and classifiers trained against symptoms scored plant by plant in the field.</p>
         <div class="stats">
           <div><b>25 ha</b><span>maize plot, Gharb</span></div><div><b>4</b><span>growth stages, V6 → R1</span></div><div><b>5 + 2</b><span>bands, pan + thermal</span></div>
           <div><b>2.2 cm</b><span>ground resolution</span></div><div><b>22</b><span>vegetation indices</span></div><div><b>4</b><span>classifiers compared</span></div>
@@ -80,7 +79,7 @@
       <a class="st" href="#registration"><span class="dot"></span><div class="th"><img src="assets/maize/c26_zoom_unaligned.jpg" alt="" loading="lazy"></div><b>Register</b><span>ECC alignment, pixel to pixel</span></a>
       <a class="st" href="#indices"><span class="dot"></span><div class="th"><img src="assets/maize/c26_ndvi.jpg" alt="" loading="lazy"></div><b>Stack &amp; index</b><span>5-band cube, 22 indices</span></a>
       <a class="st" href="#indices"><span class="dot"></span><div class="th"><img src="assets/maize/c26_rgb_masked.jpg" alt="" loading="lazy"></div><b>Mask soil</b><span>NDVI + Otsu threshold</span></a>
-      <a class="st" href="#truth"><span class="dot"></span><div class="th" style="background:#f2f4f4"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#e9efe9"/><rect x="14" y="12" width="40" height="30" fill="#59b784" opacity=".8"/><rect x="62" y="12" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="14" y="48" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="62" y="48" width="40" height="30" fill="#59b784" opacity=".8"/><g stroke="#0a1114" stroke-width=".6" fill="none"><path d="M27 12v30M40 12v30M14 22h40M14 32h40M75 12v30M88 12v30M62 22h40M62 32h40M27 48v30M40 48v30M14 58h40M14 68h40M75 48v30M88 48v30M62 58h40M62 68h40"/></g></svg></div><b>Ground truth</b><span>Sampling + lab confirmation</span></a>
+      <a class="st" href="#truth"><span class="dot"></span><div class="th" style="background:#f2f4f4"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#e9efe9"/><rect x="14" y="12" width="40" height="30" fill="#59b784" opacity=".8"/><rect x="62" y="12" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="14" y="48" width="40" height="30" fill="#c8871a" opacity=".85"/><rect x="62" y="48" width="40" height="30" fill="#59b784" opacity=".8"/><g stroke="#0a1114" stroke-width=".6" fill="none"><path d="M27 12v30M40 12v30M14 22h40M14 32h40M75 12v30M88 12v30M62 22h40M62 32h40M27 48v30M40 48v30M14 58h40M14 68h40M75 48v30M88 48v30M62 58h40M62 68h40"/></g></svg></div><b>Ground truth</b><span>Plant-by-plant symptom scoring</span></a>
       <a class="st" href="#models"><span class="dot"></span><div class="th" style="background:#0d1a1f"><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#0d1a1f"/><g fill="#00bbb4"><rect x="14" y="52" width="10" height="26" opacity=".5"/><rect x="40" y="42" width="10" height="36" opacity=".65"/><rect x="66" y="30" width="10" height="48" opacity=".8"/><rect x="92" y="16" width="10" height="62"/></g><path d="M10 78h104" stroke="#2c4249"/></svg></div><b>Classify</b><span>RF, XGBoost, SVM, BPNN + RFE</span></a>
     </div>
   </div>
@@ -185,12 +184,12 @@
 
 <section class="sec mist" id="truth">
   <div class="wrap">
-    <div class="head"><div><span class="stepno">STEP 07 · GROUND TRUTH</span><h2>Every label confirmed in the field and the lab.</h2></div>
-      <p>Sentinel-2 indices pointed to suspect zones before each flight. Agronomists then sampled plants on a grid, and the lab confirmed <i>Fusarium</i> on PDA medium under the microscope.</p></div>
+    <div class="head"><div><span class="stepno">STEP 07 · GROUND TRUTH</span><h2>Ground truth, plant by plant.</h2></div>
+      <p>Sentinel-2 indices pointed to suspect zones before each flight. In each sub-block, plants were then examined one by one for fusarium symptoms.</p></div>
     <div class="grid4 rv" id="truthSteps"></div>
     <div class="grid2" style="margin-top:2rem;align-items:center">
       <div class="chart rv"><h3>Healthy and diseased area, by mission</h3><p class="sub">Share of the annotated area (labels in the project report); no significant change between missions (Fisher's exact test).</p><svg id="balance" viewBox="0 0 520 200" role="img" aria-label="Share of healthy and diseased area per mission"></svg><div class="legend"><span><i style="background:#59b784"></i>healthy</span><span><i style="background:#c8871a"></i>diseased</span></div></div>
-      <div class="note rv d1">A 100 m² sub-block was labelled <b>diseased</b> when at least 30 % of its sampled plants carried confirmed symptoms, otherwise <b>healthy</b>. These polygons were then used to clip the image mosaic (ArcGIS, overlaps removed) into the training data.</div>
+      <div class="note rv d1">A 100 m² sub-block was labelled <b>diseased</b> when at least 30 % of its examined plants showed symptoms, otherwise <b>healthy</b>. These polygons were then used to clip the image mosaic (ArcGIS, overlaps removed) into the training data.</div>
     </div>
   </div>
 </section>
@@ -225,7 +224,7 @@
         <p class="note" style="margin-top:1.6rem">The drone data belong to the host institution and are not distributed. I am happy to walk through the pipeline and code in an interview.</p></div>
       <a class="rv d1" href="downloads/maize-fusarium-brochure.pdf" download style="display:block"><img src="assets/maize/brochure_preview.jpg" alt="Preview of the two-page project brochure" loading="lazy" style="border-radius:var(--r);box-shadow:0 30px 70px rgba(10,17,20,.18)"></a>
     </div>
-    <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="index.html#projects">← All projects</a><a class="btn btn-dark" href="soil-organic-matter.html">Next: soil organic matter mapping <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="./#projects">← All projects</a><a class="btn btn-dark" href="soil-organic-matter.html">Next: soil organic matter mapping <span class="arr" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 </main>
