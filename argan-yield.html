@@ -70,7 +70,7 @@
       <div>
         <span class="stepno">PROJECT 03 · GIS · DATA ENGINEERING · ML</span>
         <h1>SIG-ARGANE: estimating argan yield across the argan forest</h1>
-        <p class="lead">How much fruit will an argan stand produce? I built the geospatial chain behind a yield model for the whole argan forest: field records, a one-hectare grid, weather and Sentinel-2 variables for every plot, and a reproducible Python modelling pipeline tested on 100 random splits.</p>
+        <p class="lead">How much fruit will an argan stand produce? I built the geospatial chain behind a yield model for the whole argan forest: field records, a one-hectare grid, weather and Sentinel-2 variables for every plot, and a reproducible Python modelling pipeline that produces two models: an anticipated one and an adjusted one.</p>
         <div class="stats">
           <div><b>1,941</b><span>plot × year observations</span></div><div><b>315</b><span>monitoring plots</span></div><div><b>1.26 M</b><span>one-hectare cells</span></div>
           <div><b>6</b><span>weather stations</span></div><div><b>84</b><span>Sentinel-2 images</span></div><div><b>314</b><span>explanatory variables</span></div>
@@ -228,15 +228,14 @@
 
 <section class="sec" id="results">
   <div class="wrap">
-    <div class="head"><div><span class="stepno">RESULTS</span><h2>Weather leads, one variable in five is kept, R² = 0.55 on validation.</h2></div>
-      <p>Three outputs of the modelling chain for the adjusted model: what structures the data, what the model keeps, and how well it predicts on observations it has not seen.</p></div>
+    <div class="head"><div><span class="stepno">RESULTS</span><h2>Weather leads, and Boruta keeps one variable in five.</h2></div>
+      <p>Two outputs of the modelling chain for the adjusted model: what structures the data, and what the model keeps.</p></div>
     <div class="resfig rv"><div class="rh"><b>Principal component analysis</b><span>The first two axes explain 59 % of the variance. Both are driven by weather: the maximum temperature and minimum humidity of the previous year, and the spring temperatures.</span></div>
       <img src="assets/argan/res_pca.png" alt="PCA: explained variance per axis and the observations on the first two axes with the strongest variables" loading="lazy"></div>
     <div class="resfig rv"><div class="rh"><b>Boruta selection</b><span>Of 310 candidate variables, 64 beat the best shuffled shadow consistently and are confirmed, 2 stay tentative and 244 are rejected. Each bar is the range of a variable's importance over the iterations.</span></div>
       <img src="assets/argan/res_boruta.png" alt="Boruta: importance range of the 310 candidate variables, sorted, coloured by decision" loading="lazy"></div>
-    <div class="resfig rv"><div class="rh"><b>100 random splits</b><span>Each point is a Random Forest trained on 60 % of the observations and scored on the other 40 %. The best split reaches R² = 0.55 on validation, and the same model reaches R² = 0.75 on all the observations.</span></div>
-      <img src="assets/argan/res_iters.png" alt="Validation R² of 100 random 60/40 splits, with the best split highlighted" loading="lazy"></div>
-    <div class="stats rv" style="margin-top:1.6rem"><div><b>0.55</b><span>best validation R²</span></div><div><b>0.75</b><span>R² on all the data</span></div><div><b>64</b><span>variables confirmed</span></div></div>
+    <div class="twom rv"><div><b>Anticipated model</b><span>Weather and Sentinel-2 of year N-1 only. Available from January, for an early estimate of the coming harvest.</span></div><div><b>Adjusted model</b><span>Adds the weather and Sentinel-2 of January to May of the harvest year. Available from June, closer to the harvest.</span></div></div>
+    <div class="stats rv" style="margin-top:1.6rem"><div><b>310</b><span>candidate variables</span></div><div><b>64</b><span>variables confirmed</span></div><div><b>59 %</b><span>variance on the first two axes</span></div></div>
     <div class="note" style="margin-top:2rem">This is institutional work for ANDZOA, Morocco's agency for oasis and argan zones: the data, code and outputs belong to the agency and are not distributed. This page shows the method and the data engineering; I am happy to discuss the modelling in more detail in an interview.</div>
     <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="soil-organic-matter.html">← Soil organic matter mapping</a><a class="btn btn-dark" href="maize-fusarium.html">Next: maize fusarium <span class="arr" aria-hidden="true">→</span></a></div>
   </div>

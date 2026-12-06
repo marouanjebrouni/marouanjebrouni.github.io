@@ -522,3 +522,10 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .pfeat .num{font:600 .95rem var(--fd);letter-spacing:0;text-transform:none}
 .tagk{font:600 .9rem var(--fd)!important;letter-spacing:0!important;text-transform:none!important}
 footer a{overflow-wrap:anywhere}
+/* v4 · hero: lighter shade, the glass J carries the contrast */
+.hero2 .shade{background:radial-gradient(ellipse 70% 62% at 50% 54%,rgba(4,8,10,.42) 0%,rgba(4,8,10,.3) 55%,rgba(4,8,10,.16) 100%),linear-gradient(180deg,rgba(4,8,10,.55) 0%,rgba(4,8,10,0) 18%,rgba(4,8,10,0) 78%,rgba(4,8,10,.55) 100%)}
+.twom{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.twom>div{border:1px solid var(--line,#e3e8ea);border-radius:var(--r,1rem);padding:1.2rem 1.3rem;background:#fff}
+.twom>div:first-child{border-left:4px solid #00bbb4}.twom>div:last-child{border-left:4px solid #9bd36a}
+.twom b{display:block;font:700 1.15rem var(--fd);margin-bottom:.35rem}.twom span{color:var(--muted,#5b6b70);font-size:.95rem;line-height:1.55}
+@media (max-width:720px){.twom{grid-template-columns:1fr}}
