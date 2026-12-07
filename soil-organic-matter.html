@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital mapping of soil organic matter · Marouan Jebrouni</title>
 <meta name="description" content="Kriging, Random Forest and regression kriging compared on 153 soil samples from the Meuse floodplain, with random and spatial cross-validation and a calibrated uncertainty map. Data and code downloadable.">
-<link rel="canonical" href="https://marouanjebrouni.github.io/soil-organic-matter.html">
+<link rel="canonical" href="https://marouanjebrouni.com/soil-organic-matter.html">
 <meta property="og:title" content="Digital mapping of soil organic matter">
 <meta property="og:description" content="Geostatistics and machine learning on 153 soil samples, with an uncertainty map that keeps its promise. Data and code downloadable.">
-<meta property="og:image" content="https://marouanjebrouni.github.io/assets/soil/s2_study.jpg">
+<meta property="og:image" content="https://marouanjebrouni.com/assets/soil/s2_study.jpg">
 <meta name="theme-color" content="#0a1114">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,21 +18,21 @@
 <a class="skip" href="#cs-summary">Skip to content</a>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
-    <nav class="nav" aria-label="Main"><a href="./#about">About</a><a href="./#expertise">Expertise</a><a href="./#projects" aria-current="page">Projects</a><a href="./#results">Results</a><a href="./#education">Education</a><a href="./#contact">Contact</a></nav>
-    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
+    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
+    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="https://www.youtube.com/@mar1jebrouni" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.78-1.78C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.4 7.2C2 8.77 2 12 2 12s0 3.23.4 4.8a2.5 2.5 0 0 0 1.78 1.78C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.78-1.78c.4-1.57.4-4.8.4-4.8s0-3.23-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
   </div>
 </header>
 <div class="overlay" id="overlay" role="dialog" aria-label="Menu">
   <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
-  <a class="big" href="./">Home</a><a class="big" href="./#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="./#contact">Contact</a>
+  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
 </div>
 <main>
 <section class="phero">
   <i class="bggrid" aria-hidden="true"></i>
   <div class="wrap">
-    <div class="crumb"><a href="./#projects">Projects</a><span>/</span><span>Soil organic matter mapping</span></div>
+    <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>Soil organic matter mapping</span></div>
     <div class="grid">
       <div>
         <span class="stepno">PROJECT 02 · SOIL · GEOSTATISTICS</span>
