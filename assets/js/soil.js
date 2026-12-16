@@ -41,8 +41,8 @@ function move(e){
   if (!cell && !near) { $('#readout').textContent = 'Outside the mapped area (more than 250 m from a sample).'; return; }
   let t = ''; if (cell) { const lo = Math.max(0, cell.som_pred_pct - 1.645 * cell.sd_pct), hi = cell.som_pred_pct + 1.645 * cell.sd_pct;
     t = `Cell ${Math.round(cell.x)}, ${Math.round(cell.y)}: predicted SOM ${cell.som_pred_pct.toFixed(1)} % · SD ${cell.sd_pct.toFixed(2)} % · 90 % interval ${lo.toFixed(1)} to ${hi.toFixed(1)} %`; }
-  if (near) t += `${t ? '\n' : ''}Sample n° ${near.id}: measured SOM ${near.som_pct.toFixed(1)} %, ${Math.round(near.dist_m)} m from the river`;
-  $('#readout').textContent = t;
+  if (near) t += `${t ? '<br>' : ''}Sample n° ${near.id}: measured SOM ${near.som_pct.toFixed(1)} %, ${Math.round(near.dist_m)} m from the river`;
+  $('#readout').innerHTML = t;
 }
 cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
 cv.addEventListener('pointerleave', () => { st.hover = null; draw(); $('#readout').textContent = 'Hover or tap the map to read a cell or a sample.'; });

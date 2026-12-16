@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){var t,l;try{t=localStorage.getItem("mj-theme");l=localStorage.getItem("mj-lang")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(l!=="fr"&&l!=="es")l="en";d.setAttribute("data-theme",t);d.setAttribute("data-lang",l);d.lang=l;if(l!=="en"){d.className+=" i18n-wait";setTimeout(function(){d.className=d.className.replace(" i18n-wait","")},1500)}})(document.documentElement);</script>
 <title>Detecting maize fusarium with drone multispectral imagery · Marouan Jebrouni</title>
 <meta name="description" content="From drone flights to a validated classifier: multispectral imaging (Altum-PT), band registration, 22 vegetation indices, field symptom scoring and machine learning to detect maize fusarium.">
 <link rel="canonical" href="https://marouanjebrouni.com/maize-fusarium.html">
@@ -44,6 +45,7 @@
           <div><b>2.2 cm</b><span>ground resolution</span></div><div><b>22</b><span>vegetation indices</span></div><div><b>4</b><span>classifiers compared</span></div>
         </div>
         <div class="row" style="margin-top:1.6rem"><a class="btn btn-teal" href="#video">Watch the workflow <span class="arr" aria-hidden="true">▶</span></a><a class="btn btn-line" href="downloads/maize-fusarium-brochure.pdf" download>Project brochure (PDF)</a></div>
+        <div class="partners"><span class="pl">Final-year project at</span><div class="plogos"><span class="plogo um6p"><img src="assets/img/logos/um6p.svg" alt="UM6P, Mohammed VI Polytechnic University" width="295" height="46"></span></div></div>
       </div>
       <div class="pmedia" id="heroLayers" aria-label="One drone capture shown as true colour, colour infrared, NDVI and vegetation mask">
         <img src="assets/maize/c26_rgb.jpg" alt="True-colour composite of one Altum-PT capture" data-l="TRUE COLOUR · B4 B3 B2">
@@ -239,5 +241,7 @@
 </footer>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/maize.js"></script>
+<script src="assets/i18n/maize.js"></script>
+<script src="assets/js/prefs.js"></script>
 </body>
 </html>

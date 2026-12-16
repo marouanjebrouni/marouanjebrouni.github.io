@@ -2,6 +2,7 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mjT = s => (window.MJ_T ? window.MJ_T(s) : s);
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- helpers: seeded random, noise, colour ramps ---------- */
@@ -66,10 +67,10 @@ function heroScan(img){
       ctx.beginPath();
       [[a0, b0, 1, 1], [a1, b0, -1, 1], [a0, b1, 1, -1], [a1, b1, -1, -1]].forEach(([X, Y, dx, dy]) => { ctx.moveTo(X + dx * L, Y); ctx.lineTo(X, Y); ctx.lineTo(X, Y + dy * L); });
       ctx.stroke(); ctx.globalAlpha = 0.35 * br; ctx.setLineDash([4, 6]); ctx.lineWidth = 1; ctx.strokeRect(a0, b0, a1 - a0, b1 - b0); ctx.setLineDash([]); ctx.globalAlpha = 1;
-      ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; const sw = ctx.measureText(b.s).width; ctx.font = '600 12px Outfit, system-ui, sans-serif'; const tw = Math.max(ctx.measureText(b.t).width, sw) + 18;
+      ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; const sw = ctx.measureText(mjT(b.s)).width; ctx.font = '600 12px Outfit, system-ui, sans-serif'; const tw = Math.max(ctx.measureText(mjT(b.t)).width, sw) + 18;
       const inside = b0 - 40 < 8, lx = Math.min(Math.max(inside ? a0 + 8 : a0, 6), W - tw - 6), ly = inside ? b0 + 8 : b0 - 40;
       ctx.fillStyle = 'rgba(10,17,20,.78)'; ctx.fillRect(lx, ly, tw, 34); ctx.fillStyle = b.c; ctx.fillRect(lx, ly, 3, 34);
-      ctx.fillStyle = '#fff'; ctx.fillText(b.t, lx + 9, ly + 14); ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; ctx.fillStyle = '#b9c9cc'; ctx.fillText(b.s, lx + 9, ly + 28);
+      ctx.fillStyle = '#fff'; ctx.fillText(mjT(b.t), lx + 9, ly + 14); ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace'; ctx.fillStyle = '#b9c9cc'; ctx.fillText(mjT(b.s), lx + 9, ly + 28);
     });
     // reticle drifting over the crop rows
     if (!REDUCE) { const [rx, ry] = tp(420 + 220 * Math.sin(t * 0.21), 380 + 40 * Math.sin(t * 0.37)); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1;
@@ -98,7 +99,7 @@ function drawSoil(ctx, W, H, t, a){
       ctx.beginPath(); ctx.ellipse(xx + dir * 9, yy - 2 + Math.sin(t * 1.4 + p.ph + k) * 1.5, 10, 3.2, dir * -0.5 + sway, 0, 6.283); ctx.fill(); }
   }
   ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.font = '500 12px Outfit, sans-serif';
-  ctx.fillText('A horizon · organic matter', 14, H * 0.42 - 10); ctx.fillText('B horizon', 14, H * 0.6 - 10);
+  ctx.fillText(mjT('A horizon · organic matter'), 14, H * 0.42 - 10); ctx.fillText(mjT('B horizon'), 14, H * 0.6 - 10);
 }
 /* ---------- pillar 2: satellite scanning a mosaic of parcels ---------- */
 function drawSat(ctx, W, H, t, a){
@@ -171,10 +172,13 @@ if ($('#menuBtn')) {
 const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); if (e.target._onIn) e.target._onIn(); } }), {threshold: 0.12});
 function reveal(el, fn){ if (fn) el._onIn = fn; rio.observe(el); }
 $$('.rv').forEach(el => reveal(el));
-function countUp(el){ const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, dur = 1400, t0 = performance.now(), fmt = v => v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+function countUp(el){ const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, dur = 1400, t0 = performance.now(), fmt = v => v.toLocaleString(({fr: 'fr-FR', es: 'es-ES'})[document.documentElement.lang] || 'en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}).replace(/\u202f/g, '\u00a0');
+  el._fmt = () => { el.textContent = fmt(end); };
   if (REDUCE) { el.textContent = fmt(end); return; }
-  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e); if (k < 1) requestAnimationFrame(step); else el._run = false; }; el._run = true; requestAnimationFrame(step); }
 $$('[data-count]').forEach(el => { el.textContent = '0'; reveal(el, () => countUp(el)); });
+/* numbers follow the page language (1,941 · 1 941 · 1941; 0.84 · 0,84) */
+document.addEventListener('mj:lang', () => $$('[data-count]').forEach(el => { if (el._fmt && !el._run) el._fmt(); }));
 function copyText(text, btn, msgEl, okMsg){
   const done = () => { if (msgEl) msgEl.textContent = okMsg; else { const o = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => btn.textContent = o, 1500); } };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => { if (msgEl) msgEl.textContent = 'Copy not allowed here: select the text instead.'; });

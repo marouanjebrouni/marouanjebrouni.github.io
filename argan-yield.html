@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){var t,l;try{t=localStorage.getItem("mj-theme");l=localStorage.getItem("mj-lang")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(l!=="fr"&&l!=="es")l="en";d.setAttribute("data-theme",t);d.setAttribute("data-lang",l);d.lang=l;if(l!=="en"){d.className+=" i18n-wait";setTimeout(function(){d.className=d.className.replace(" i18n-wait","")},1500)}})(document.documentElement);</script>
 <title>SIG-ARGANE: estimating argan yield across the argan forest · Marouan Jebrouni</title>
 <meta name="description" content="A geospatial data pipeline for argan yield estimation: field records joined to a one-hectare grid, weather interpolated from six stations, Sentinel-2 indices per cell and a twelve-step Python modelling chain.">
 <link rel="canonical" href="https://marouanjebrouni.com/argan-yield.html">
@@ -76,6 +77,7 @@
           <div><b>6</b><span>weather stations</span></div><div><b>84</b><span>Sentinel-2 images</span></div><div><b>314</b><span>explanatory variables</span></div>
         </div>
         <div class="row" style="margin-top:1.6rem"><a class="btn btn-teal" href="#video">Watch the workflow <span class="arr" aria-hidden="true">▶</span></a><a class="btn btn-line" href="#pipeline">See the pipeline</a></div>
+        <div class="partners"><span class="pl">Institutional partners</span><div class="plogos"><span class="plogo"><img src="assets/img/logos/andzoa.png" alt="ANDZOA, Agence Nationale pour le Développement des Zones Oasiennes et de l'Arganier" width="485" height="155"></span><span class="plogo"><img src="assets/img/logos/cia-arganier.png" alt="Centre International de l'Arganier" width="230" height="73"></span></div></div>
       </div>
       <div class="pmedia" style="aspect-ratio:1020/1120"><img src="assets/argan/zone_study.jpg" alt="The argan forest on Sentinel-2 imagery: one-hectare grid, Sentinel-2 tiles, weather stations and the 315 monitoring plots"><canvas data-anim="card" aria-hidden="true"></canvas><span class="cap" style="color:#fff">SENTINEL-2 · 1-HA GRID · 315 PLOTS</span></div>
     </div>
@@ -252,5 +254,7 @@
 </footer>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/argan.js"></script>
+<script src="assets/i18n/argan.js"></script>
+<script src="assets/js/prefs.js"></script>
 </body>
 </html>
