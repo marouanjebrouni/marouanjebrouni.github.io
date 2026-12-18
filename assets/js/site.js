@@ -188,7 +188,7 @@ const ce = $('#copyEmail'); if (ce) ce.addEventListener('click', e => copyText('
 
 /* canvases declared in HTML */
 $$('canvas[data-anim]').forEach((c, i) => addAnim(c, ANIM[c.dataset.anim], {seed: i}));
-/* ---------- hero: slideshow revealed through a rotating transparent "J" (pixel-scan filter on the portrait slide) ---------- */
+/* ---------- hero: slideshow revealed through a rotating transparent "M" / "J" monogram (pixel-scan filter on the portrait slide) ---------- */
 function heroShow(cv){
   // order asked for: portrait, canopy, drone over a green field, fertiliser, maize rows, river canopy
   const SL = [{src: 'assets/img/hero_me.jpg', fx: .5, fy: 0, mfx: .74, scan: true, hold: 2.6}, {src: 'assets/img/hero_canopy.jpg', fx: .5, fy: .5}, {src: 'assets/img/hero_drone.jpg', fx: .2, fy: .6, mfx: .2},
@@ -197,7 +197,9 @@ function heroShow(cv){
   const ctx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;
   const rs = () => { const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
   rs(); window.addEventListener('resize', rs);
-  const HOLD = 1.25, FLIP = .42; let cur = 0, t0 = performance.now() / 1000;
+  const HOLD = 1.25, FLIP = .42; let cur = 0, nf = 0, t0 = performance.now() / 1000;
+  // the letter alternates at every flip, M then J, so the visitor reads the monogram MJ
+  const LET = ['M', 'J'];
   const holdOf = i => SL[i].hold || HOLD;
   // cover, no zoom: the whole width of each photo stays visible on wide screens
   function cover(c, it){ const im = it.img; if (!im.naturalWidth) return null; const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s, fx = W < H && it.mfx != null ? it.mfx : it.fx, x = (W - iw) * fx, y = (H - ih) * it.fy; c.drawImage(im, x, y, iw, ih); return {s, x, y}; }
@@ -208,11 +210,11 @@ function heroShow(cv){
       for (let cy = Math.floor(y0 / cell) * cell; cy < H; cy += cell) { const ix = Math.floor(((cx + cell / 2 - g.x) / g.s) / 10), iy = Math.floor(((cy + cell / 2 - g.y) / g.s) / 10); if (ix < 0 || iy < 0 || ix >= sx.w || iy >= sx.h) continue;
         const k = (iy * sx.w + ix) * 4, R = sx.d[k], G = sx.d[k + 1], B = sx.d[k + 2], S = R + G + B + 1, v = ((2 * G - R - B) / S + .08) / .42; c.fillStyle = NDVI(v, .5 * f * f); c.fillRect(cx + 1, cy + 1, cell - 2, cell - 2); } }
     if (x > 0 && x < W) { c.fillStyle = 'rgba(200,255,245,.75)'; c.fillRect(x - 1, y0, 2, H - y0); } }
-  // the J: a solid tinted-glass letter that flips like a coin; the photo changes when it is edge-on
+  // the letter: a solid tinted-glass M or J that flips like a coin; the photo and the letter change when it is edge-on
   const lay = document.createElement('canvas'), lx = lay.getContext('2d');
   function draw(now){ const T = now / 1000; let el = T - t0; const hold = holdOf(cur);
-    if (el > hold + FLIP) { cur = (cur + 1) % SL.length; t0 = T; el = 0; }
-    const p = REDUCE ? 0 : Math.max(0, Math.min(1, (el - hold) / FLIP)), th = p * Math.PI, shown = p < .5 ? cur : (cur + 1) % SL.length;
+    if (el > hold + FLIP) { cur = (cur + 1) % SL.length; nf++; t0 = T; el = 0; }
+    const p = REDUCE ? 0 : Math.max(0, Math.min(1, (el - hold) / FLIP)), th = p * Math.PI, shown = p < .5 ? cur : (cur + 1) % SL.length, ch = LET[(p < .5 ? nf : nf + 1) % 2];
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#05090b'; ctx.fillRect(0, 0, W, H);
     const g = cover(ctx, SL[shown]); if (g && SL[shown].scan && shown === cur) scan(ctx, SL[shown], g, Math.min(1, el / (hold + FLIP)));
     const js = Math.min(H * .8, W * .78), jx = W / 2, jy = H * .52;
@@ -220,7 +222,7 @@ function heroShow(cv){
     lx.setTransform(1, 0, 0, 1, 0, 0); lx.clearRect(0, 0, lay.width, lay.height); lx.setTransform(dpr, 0, 0, dpr, 0, 0);
     // the J is a window: the same photo seen through it, turned and slightly darker (no colour of its own)
     lx.save(); lx.translate(jx, jy); const sxv = Math.max(.02, Math.abs(Math.cos(th))), sk = .22 * Math.sin(th), pu = 1 + .06 * Math.sin(th); lx.transform(sxv, sk * .35, 0, pu, 0, 0);
-    lx.font = `800 ${js}px Outfit, sans-serif`; lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.fillStyle = '#fff'; lx.fillText('J', 0, 0); lx.restore();
+    lx.font = `800 ${js}px Outfit, sans-serif`; lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.fillStyle = '#fff'; lx.fillText(ch, 0, 0); lx.restore();
     lx.save(); lx.globalCompositeOperation = 'source-in'; lx.translate(jx, jy); lx.rotate(.42 + .5 * th + .02 * Math.sin(T * .6)); lx.scale(1.22, 1.22); lx.translate(-jx, -jy);
     lx.filter = 'brightness(.8) contrast(1.06) saturate(1.05)'; cover(lx, SL[shown]); lx.restore();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(lay, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

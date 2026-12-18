@@ -46,9 +46,9 @@ p{margin:0 0 .9rem}
 .hdr.solid{background:rgba(10,17,20,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);padding-block:.6rem;box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .hdr .wrap{display:flex;align-items:center;gap:1.4rem}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;margin-right:auto;flex:none}
-.mono{width:2.6rem;height:2.6rem;white-space:nowrap;flex:none;border-radius:.75rem;background:#fff;color:var(--night);display:flex;align-items:center;justify-content:center;font:800 1rem var(--fd);letter-spacing:-.02em;position:relative;overflow:hidden}
-.mono b{color:var(--teal)}
-.mono::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(0,187,180,.28) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite}
+.mono{--mono-m:#1d6b3f;--mono-j:#d4911c;width:2.6rem;height:2.6rem;white-space:nowrap;flex:none;border-radius:.75rem;background:#fff;color:var(--mono-m);display:flex;align-items:center;justify-content:center;font:800 1rem var(--fd);letter-spacing:-.02em;position:relative;overflow:hidden}
+.mono b{color:var(--mono-j)}
+.mono::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(212,145,28,.26) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite}
 @keyframes sheen{60%,100%{transform:translateX(120%)}}
 .brand>span:not(.mono){font:600 1.05rem var(--fd)}
 .nav{display:flex;gap:1.7rem}
