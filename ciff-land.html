@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){var t,l;try{t=localStorage.getItem("mj-theme");l=localStorage.getItem("mj-lang")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(l!=="fr"&&l!=="es")l="en";d.setAttribute("data-theme",t);d.setAttribute("data-lang",l);d.lang=l;if(l!=="en"){d.className+=" i18n-wait";setTimeout(function(){d.className=d.className.replace(" i18n-wait","")},1500)}})(document.documentElement);</script>
+<title>Women and land in Morocco: the CIFF data chain · Marouan Jebrouni</title>
+<meta name="description" content="Five institutions, 92,980 rows, 11 indicators on women&#x27;s access to land: quality control, SQL star schema, interactive dashboard, Power BI, Docker, Airflow, GitHub Actions and a cloud database.">
+<link rel="canonical" href="https://marouanjebrouni.github.io/ciff-land.html">
+<meta property="og:title" content="Women and land in Morocco: the CIFF data chain">
+<meta property="og:description" content="Five institutions, 92,980 rows, 11 indicators, one chain that checks, computes and publishes on its own.">
+<meta property="og:image" content="https://marouanjebrouni.github.io/assets/ciff/card.jpg">
+<meta name="theme-color" content="#0a1114">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/ciff.css">
+</head>
+<body data-solid="0" class="ciff">
+<a class="skip" href="#context">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
+    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="https://www.youtube.com/@mar1jebrouni" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.78-1.78C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.4 7.2C2 8.77 2 12 2 12s0 3.23.4 4.8a2.5 2.5 0 0 0 1.78 1.78C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.78-1.78c.4-1.57.4-4.8.4-4.8s0-3.23-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </div>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
+  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
+</div>
+
+<main>
+<section class="cf-hero" id="top">
+  <div class="cf-gl" id="heroGL" aria-hidden="true"></div>
+  <img class="cf-poster" src="assets/ciff/hero.jpg" alt="Farm parcels of the Tadla plain seen by Sentinel-2; about one in four is lit">
+  <div class="cf-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="cf-htxt">
+      <div class="crumb"><a href="index.html#projects">Projects</a><span>/</span><span>CIFF</span></div>
+      <span class="stepno">PROJECT 04 · DATA ENGINEERING · ANALYTICS · CLOUD</span>
+      <h1>Women and land in Morocco, from raw files to a figure you can check</h1>
+      <p class="lead">Five institutions send files that never look alike. This chain reads them, checks them, computes 11 indicators and publishes them on its own, every month.</p>
+      <div class="row"><a class="btn btn-teal" href="#dashboard">Open the dashboard <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-line" href="#deploy">Watch it deploy</a></div>
+      <div class="partners"><span class="pl">Internship host, 2024</span><div class="plogos"><span class="plogo"><img src="assets/img/logos/pole-digital.png" alt="Pôle Digital of Agriculture, Forestry and the Drought Observatory" width="571" height="140"></span><span class="plogo cf-lciff"><img src="assets/img/logos/ciff.png" alt="Centre d'Inclusion des Femmes au Foncier (CIFF)" width="500" height="480"></span></div></div>
+    </div>
+  </div>
+  <div class="cf-hud" id="heroHud" data-noi18n></div>
+</section>
+
+<nav class="pnavbar" aria-label="Sections"><div class="wrap">
+  <a href="#context">The question</a><a href="#story">131 rows</a><a href="#pipeline">The chain</a><a href="#dashboard">Dashboard</a><a href="#findings">Results</a><a href="#indicators">11 indicators</a><a href="#deploy">Deployment</a><a href="#quality">Quality</a><a href="#under">Data and code</a><a href="#report">Report</a>
+</div></nav>
+
+<section class="sec" id="context">
+  <div class="wrap">
+    <div class="head"><div><span class="label">The question</span><h2>How much of the land is in women's names?</h2></div><p>The Centre d'Inclusion des Femmes au Foncier, hosted by the Pôle Digital, runs the observatory that answers this for public policy. The answer is scattered across five institutions, each with its own files. I studied the platform during my 2024 internship, then built this chain from end to end as a personal project.</p></div>
+    <div class="cf-flow rv" id="flow" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night cf-story" id="story">
+  <div class="wrap">
+    <div class="head"><div><span class="label">What was wrong</span><h2>131 rows out of 74,055 were enough to break the result.</h2></div><p>Scroll to follow the error, from the symptom to the fix.</p></div>
+    <div class="cf-sgrid">
+      <div class="cf-steps">
+        <article class="cf-step" data-s="0"><b class="cf-n">1</b><h3>A curve that cannot be true</h3><p>Add the files up as they arrive and women hold 52.6 % of the land area in 2019, then 2.9 % in 2025. No country changes that fast.</p></article>
+        <article class="cf-step" data-s="1"><b class="cf-n">2</b><h3>Compare each row with its peers</h3><p>For each row, the area per property is compared with the median of the same land use and setting. 131 rows stand apart, about 10,000 times too large: typed in square metres instead of hectares.</p></article>
+        <article class="cf-step" data-s="2"><b class="cf-n">3</b><h3>Correct, log, recompute</h3><p>A rule divides them by 10,000 and writes every change in a log. The curve now runs from 9.4 % to 12.1 %, less than 0.1 point from the reference value.</p></article>
+      </div>
+      <div class="cf-stage"><div id="storyViz" data-noi18n></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night cf-pipe" id="pipeline">
+  <div class="wrap">
+    <div class="head"><div><span class="label">The chain</span><h2>92,980 rows go in. Every one is accounted for.</h2></div><p>Nothing is silently deleted: a row is kept, sent back to the institution that supplied it, or set aside as a duplicate, and the reason is written down.</p></div>
+    <div class="cf-river rv"><canvas id="river" aria-hidden="true"></canvas><div class="cf-gates" id="gates" data-noi18n></div></div>
+  </div>
+</section>
+
+<section class="sec night cf-dash" id="dashboard">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Dashboard</span><h2>Your turn: click a region.</h2></div><p>Map, ranking, trend and criteria are linked. Each click recomputes everything from 80,429 rows, in your browser.</p></div>
+    <div id="dash" class="cf-board" data-noi18n><div class="cf-load">…</div></div>
+  </div>
+</section>
+
+<section class="sec" id="findings">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Results</span><h2>What the data say.</h2></div><p>Six readings, from the simplest to the least expected. Hover, click, choose a region.</p></div>
+    <div id="find" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec mist" id="indicators">
+  <div class="wrap">
+    <div class="head"><div><span class="label">11 indicators</span><h2>One reading grid for the whole country.</h2></div><p>Choose an indicator to see its national path, then each region from 2019 to 2025.</p></div>
+    <div id="indx" class="cf-indx rv" data-noi18n></div>
+  </div>
+</section>
+
+<section class="cf-plan" id="deploy" aria-label="Deployment, tool by tool">
+  <div class="pl-stick">
+    <canvas aria-hidden="true"></canvas>
+    <div class="pl-map" data-noi18n></div>
+    <div class="pl-intro" data-noi18n></div>
+    <div class="pl-txt" data-noi18n></div>
+    <nav class="pl-rail" data-noi18n></nav>
+  </div>
+</section>
+
+<section class="sec night cf-screens" id="screens">
+  <div class="wrap">
+    <div class="head"><div><span class="label">In production</span><h2>The real screens.</h2></div><p>Captured while the project was running: the Power BI report, the monthly schedule, one failure on purpose, the containers and the automatic checks.</p></div>
+    <div id="shots" class="cf-shots rv" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="quality">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Quality</span><h2>Every delivery gets a mark out of 100.</h2></div><p>90 points for rows without anomaly, 10 for arriving on time. Two deliveries fall below 10: their labels were written in another convention, on every row.</p></div>
+    <div id="qual" class="cf-qual" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night" id="under">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Data and code</span><h2>Look under the hood.</h2></div><p>Nineteen tables arranged as a star, and the code that fills, checks and publishes them. Click a table, open a file.</p></div>
+    <div id="star" class="cf-star rv" data-noi18n></div>
+    <div id="code" class="cf-code rv" data-noi18n></div>
+    <div class="row" style="margin-top:1.4rem"><a class="btn btn-teal" href="https://github.com/marouanjebrouni/ciff-pipeline" target="_blank" rel="noopener">Browse the code on GitHub <span class="arr" aria-hidden="true">↗</span></a><a class="btn btn-line" href="https://marouanjebrouni.github.io/ciff-pipeline/" target="_blank" rel="noopener">Site rebuilt at each push</a></div>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="wrap">
+    <div class="head"><div><span class="label">Report</span><h2>The full report, in the language you prefer.</h2></div><p>Context, method, results, limits and references, in 61 pages.</p></div>
+    <div class="cf-dl rv">
+      <a class="cf-book" href="downloads/Rapport_CIFF_Marouan_JEBROUNI_FR.pdf" download><span class="cv"><img src="assets/ciff/rapport-fr.jpg" alt="" loading="lazy"></span><span class="tx"><i lang="fr" data-noi18n>Français</i><b>Download in French</b><small>PDF · 61 pages · 8.9 MB</small></span></a>
+      <a class="cf-book" href="downloads/Report_CIFF_Marouan_JEBROUNI_EN.pdf" download><span class="cv"><img src="assets/ciff/rapport-en.jpg" alt="" loading="lazy"></span><span class="tx"><i lang="en" data-noi18n>English</i><b>Download in English</b><small>PDF · 61 pages · 8.7 MB</small></span></a>
+    </div>
+    <div class="note" style="margin-top:2rem"><b>Confidentiality.</b> The institutional files of the CIFF are confidential and are not published. This page runs on a demonstration dataset built to the CIFF format; its values are not official statistics. I am happy to go through the method and the code in an interview.</div>
+    <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="argan-yield.html">← SIG-ARGANE</a><a class="btn btn-dark" href="maize-fusarium.html">Next: maize fusarium <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+<div class="cf-tip" id="tip" role="status" data-noi18n></div>
+<div class="cf-lb" id="lb" hidden data-noi18n></div>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand" style="color:#fff"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></span><p style="margin-top:.9rem;max-width:40ch">Agronomist engineer, data science in agriculture.</p></div>
+    <div><h4>Projects</h4><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="argan-yield.html">SIG-ARGANE argan yield</a><a href="ciff-land.html">Women and land, CIFF</a></div>
+    <div><h4>Contact</h4><a href="mailto:marouanjebrouni839@gmail.com">marouanjebrouni839@gmail.com</a><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#">Back to top ↑</a></div>
+    <div class="base"><span>© Marouan Jebrouni</span><span>Satellite: Sentinel-2 cloudless, s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017) · Boundaries: © OpenStreetMap contributors</span></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/ciff/ciff-data.js"></script>
+<script src="assets/js/ciff.js"></script>
+<script src="assets/i18n/ciff.js"></script>
+<script src="assets/js/prefs.js"></script>
+</body>
+</html>
