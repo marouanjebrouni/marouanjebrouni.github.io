@@ -1,0 +1,34 @@
+/* Sanabil, beside the opening statement: a field seen from above, in slow motion. The whole picture is a link. */
+.statement.avec-une{--in:clamp(.8rem,1.6vw,1.7rem);padding-top:clamp(1.6rem,2.6vw,2.8rem);padding-bottom:clamp(3.4rem,5vw,5.6rem)}
+.avec-une .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(2rem,3.4vw,4rem);row-gap:clamp(1.5rem,2.2vw,2.3rem);align-items:start}
+.avec-une p.big{grid-row:1/3;align-self:center;max-width:none;font-size:clamp(1.7rem,2.75vw,2.7rem)}
+.avec-une .une-s{grid-column:2;grid-row:1;margin-right:calc((min(100vw - 2*var(--pad),var(--maxw)) - 100vw)/2 + var(--in))}
+.avec-une .side{grid-column:2;grid-row:2;max-width:46rem}
+a.une-s{--R:clamp(3.4rem,6vw,7rem);--r1:clamp(.9rem,1.4vw,1.4rem);container-type:size;position:relative;display:block;height:clamp(29rem,72vh,46rem);overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:#22340f;border-radius:var(--R) var(--r1);outline-offset:-10px}
+.une-f,.une-f img,.une-f canvas,.une-f svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.une-f{z-index:-1}.une-f img{object-fit:cover;object-position:58% 45%}
+.une-f canvas{opacity:0;transition:opacity 1s}.une-f.on canvas{opacity:1}.une-f.on img{visibility:hidden}
+.une-f::after{content:"";position:absolute;inset:0;background:linear-gradient(84deg,rgba(12,22,6,.70),rgba(12,22,6,.38) 38%,rgba(12,22,6,0) 64%),linear-gradient(0deg,rgba(12,18,6,.5),rgba(12,18,6,0) 24%)}
+.une-f svg{z-index:1;overflow:visible}.une-f polyline{fill:none;stroke:#f7cf63;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.une-f circle{fill:#fff;stroke:#2a2208;stroke-width:1.5;opacity:0;transition:opacity .5s}
+.une-t{position:absolute;left:clamp(1.4rem,6.4cqw,4.6rem);top:46%;translate:0 -50%;width:calc(100% - 2.8rem)}
+.une-l{display:flex;align-items:center;gap:clamp(.9rem,2.2cqw,1.6rem);margin:0}
+.une-l svg{display:block;overflow:visible;width:auto;flex:none}.une-l svg:first-child{height:clamp(4.2rem,11cqw,7.6rem)}.une-l svg:last-of-type{height:clamp(2.1rem,5.1cqw,3.5rem);margin-top:clamp(.5rem,1.3cqw,.95rem)}
+.une-l .g{fill:#f2c14e}.une-l b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.une-t p{font:500 clamp(1.08rem,2.35cqw,1.45rem)/1.45 var(--fd);margin:clamp(1.1rem,2.8cqw,1.9rem) 0 clamp(1.3rem,2.8cqw,1.9rem);max-width:min(25em,44cqw);text-wrap:pretty}
+.une-s .arr{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.une-s:hover .btn-gold{background:#f3c75f}.une-s:hover .arr{transform:translate(2px,-2px)}
+.une-m{position:absolute;left:clamp(1.4rem,6.4cqw,4.6rem);right:clamp(1.4rem,6.4cqw,4.6rem);bottom:clamp(1.3rem,3.4cqw,2.2rem);display:flex;justify-content:space-between;padding-top:1.05rem;font:500 clamp(.9rem,1.7cqw,1.05rem)/1.3 var(--fd)}
+.une-m::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.5)}
+.une-m i{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none}.une-m i svg{position:absolute;left:-9px;top:-17px;width:18px;height:33px;fill:#f2c14e}
+/* tall picture (phones): text above, field below */
+@container (max-aspect-ratio:9/10){
+  .une-t{top:clamp(2.2rem,8cqh,4rem);translate:none}.une-t p{max-width:none}.une-f:not(.on) svg{display:none}.une-f img{transform:scale(1.62);transform-origin:70% 0;object-position:70% 50%}
+  .une-f::after{background:linear-gradient(180deg,rgba(12,22,6,.72),rgba(12,22,6,.42) 48%,rgba(12,22,6,0) 66%),linear-gradient(0deg,rgba(12,18,6,.55),rgba(12,18,6,0) 24%)}
+}
+@media (max-width:980px){
+  .avec-une .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.avec-une p.big,.avec-une .side,.avec-une .une-s{grid-column:1;grid-row:auto}
+  .avec-une .une-s{order:-1;margin-inline:calc((min(100vw - 2*var(--pad),var(--maxw)) - 100vw)/2 + var(--in));margin-bottom:clamp(1rem,4vw,2.4rem)}
+  .avec-une p.big{font-size:clamp(1.7rem,4.2vw,2.7rem)}
+}
+@media (max-width:640px){a.une-s{height:clamp(37rem,86svh,44rem)}}
+@media (prefers-reduced-motion:reduce){.une-f polyline{stroke-dashoffset:0}.une-f circle{opacity:1}}
