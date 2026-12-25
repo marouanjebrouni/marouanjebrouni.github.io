@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){var t,l;try{t=localStorage.getItem("mj-theme");l=localStorage.getItem("mj-lang")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(l!=="fr"&&l!=="es")l="en";d.setAttribute("data-theme",t);d.setAttribute("data-lang",l);d.lang=l;if(l!=="en"){d.className+=" i18n-wait";setTimeout(function(){d.className=d.className.replace(" i18n-wait","")},1500)}})(document.documentElement);</script>
+<title>Predicting Morocco's wheat yield before the harvest · Marouan Jebrouni</title>
+<meta name="description" content="The whole project, step by step: data, satellite images, weather, soil water, ten models, maps of Morocco, results, and Sanabil, a portal for a single field.">
+<link rel="canonical" href="https://marouanjebrouni.github.io/wheat-yield.html">
+<meta property="og:title" content="Predicting Morocco's wheat yield before the harvest">
+<meta property="og:description" content="56 provinces, 182 satellite images, ten models tested on hidden years, and Sanabil, a portal that estimates the yield of a field you draw.">
+<meta property="og:image" content="https://marouanjebrouni.github.io/assets/ble/partage.jpg">
+<meta property="og:url" content="https://marouanjebrouni.github.io/wheat-yield.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1114">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/wheat.css?v=2">
+</head>
+<body data-solid="0" class="wheat">
+<a class="skip" href="#question">Skip to content</a>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Marouan Jebrouni, home"><span class="mono">M<b>J</b></span><span class="wm">Marouan Jebrouni</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#expertise">Expertise</a><a href="index.html#projects" aria-current="page">Projects</a><a href="index.html#results">Results</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a></nav>
+    <div class="soc"><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.36h-4v-5.64c0-1.35-.02-3.08-1.88-3.08-1.88 0-2.17 1.47-2.17 2.98v5.74h-4v-11z"/></svg></a><a href="https://www.youtube.com/@mar1jebrouni" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.78-1.78C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.4 7.2C2 8.77 2 12 2 12s0 3.23.4 4.8a2.5 2.5 0 0 0 1.78 1.78C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.78-1.78c.4-1.57.4-4.8.4-4.8s0-3.23-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a href="mailto:marouanjebrouni839@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </div>
+</header>
+<div class="overlay" id="overlay" role="dialog" aria-label="Menu">
+  <div class="top"><span class="brand"><span class="mono">M<b>J</b></span></span><button class="menu-btn" id="menuClose" style="display:inline-flex">Close</button></div>
+  <a class="big" href="index.html">Home</a><a class="big" href="index.html#projects">Projects</a><a class="big" href="soil-organic-matter.html">Soil mapping</a><a class="big" href="maize-fusarium.html">Maize fusarium</a><a class="big" href="argan-yield.html">SIG-ARGANE</a><a class="big" href="index.html#contact">Contact</a>
+</div>
+
+<main>
+<section class="wh-hero" id="top">
+  <picture><source media="(max-width:760px)" srcset="assets/ble/hero_s.webp"><img class="wh-photo" src="assets/ble/hero.webp" alt="A wheat field at first light, with a hot-air balloon in the distance" width="2400" height="1600" fetchpriority="high"></picture>
+  <canvas class="wh-photo" id="whField" aria-hidden="true" data-wind='{"src":"assets/ble/hero.webp","horizon":0.408,"focus":0.62,"focusY":0.56,"season":true,"drift":[0.677,0.279,0.075,0.062]}'></canvas>
+  <div class="wh-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="wh-txt">
+      <div class="crumb"><a href="index.html#personal">Projects</a><span>/</span><span>Wheat yield</span></div>
+      <h1>Predicting Morocco's wheat two months before the harvest</h1>
+      <p class="lead">Eleven seasons of satellite images, daily weather and official yields, cleaned, joined and learned by ten models. The best one gives a yield for each province at the end of March, then for a single field.</p>
+      <div class="row"><a class="btn btn-gold" href="#chain">Follow the method <span class="arr" aria-hidden="true">↓</span></a><a class="btn btn-line" href="https://marouanjebrouni.github.io/sanabil/" target="_blank" rel="noopener">Open Sanabil</a></div>
+    </div>
+    <div class="wh-season" id="whSeason" data-noi18n></div>
+  </div>
+</section>
+
+<nav class="pnavbar" aria-label="Sections"><div class="wrap">
+  <a href="#question">Question</a><a href="#chain">Method</a><a href="#area">Study area</a><a href="#data">Data</a><a href="#yields">Yields</a><a href="#images">Images</a><a href="#mask">Mask</a><a href="#curves">Curves</a><a href="#weather">Weather</a><a href="#water">Soil water</a><a href="#features">Variables</a><a href="#exams">Validation</a><a href="#models">Models</a><a href="#results">Results</a><a href="#maps">Maps</a><a href="#sentinel">Sentinel-2</a><a href="#sanabil">Sanabil</a><a href="#report">Report</a>
+</div><i class="fil" id="whFil" aria-hidden="true"></i></nav>
+
+<section class="sec" id="question">
+  <div class="wrap">
+    <div class="head"><div><h2>Same plain, two springs. Could we have known in March?</h2></div><p>In Morocco, wheat depends on rain and its yield can triple from one year to the next. The official figure only comes after the harvest. Here is the land around Settat in 2021, a wet year, and in 2022, a drought.</p></div>
+    <figure class="wh-stage" id="whStage" data-noi18n></figure>
+    <div class="wh-duo">
+      <div class="wh-curve" id="whCurve" data-noi18n></div>
+      <div class="wh-said">
+        <div class="wh-pair" id="whPair" data-noi18n></div>
+        <p>By the end of January, the gap can already be seen from space. The aim of the project is to turn that gap into a figure: how many quintals per hectare, in which province, and with what margin of error.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec night" id="chain">
+  <div class="wrap">
+    <div class="head"><div><h2>Fifty-six provinces, one chain.</h2></div><p>Each thread is a real province. It leaves with its official yield, crosses the images, the weather and the models, and arrives with its forecast. Point at a province to follow it. Click a step to go to it.</p></div>
+    <div class="bl-chain" id="blChain" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="area">
+  <div class="wrap bl-area">
+    <div class="bl-tx">
+      <h2>North of the 30th parallel, where the wheat grows.</h2>
+      <p>The study covers the cereal plains, from the Gharb to the Tadla. A province is followed when it has enough cereal land to be read from space and official yields to learn from.</p>
+      <dl class="bl-nums"><div><dt>Provinces followed</dt><dd>56</dd></div><div><dt>Seasons</dt><dd>2016 to 2026</dd></div><div><dt>Species</dt><dd>common and durum wheat</dd></div><div><dt>Sites watched at 10 m</dt><dd>8 squares of 5 km</dd></div></dl>
+    </div>
+    <div class="bl-zone" id="blZone" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec mist" id="data">
+  <div class="wrap">
+    <div class="head"><div><h2>Five free sources, open to everyone.</h2></div><p>No account, no key. Each mark below is a real file or a real day of data. Click a source to see where it comes from, what I took and the request behind it.</p></div>
+    <div class="bl-cal" id="blCal" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="yields">
+  <div class="wrap">
+    <div class="head"><div><h2>What the model has to learn: nine official harvests.</h2></div><p>The yields come from the statistical yearbooks of the Haut-Commissariat au Plan. They play the role of the field survey. I removed areas under 1,000 hectares, where a small error in area ruins the yield.</p></div>
+    <div class="bl-yield" id="blYield" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night" id="images">
+  <div class="wrap">
+    <div class="head"><div><h2>Every sixteen days, the whole country in one image.</h2></div><p>NASA's MODIS sensor measures NDVI, the greenness of plants, every 500 metres. I took 17 images per season, 182 in all. Move the season to watch the wheat rise in 2021 and fail in 2022. The white patches are the clouds.</p></div>
+    <div class="bl-modis" id="blModis" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="mask">
+  <div class="wrap bl-mask">
+    <div class="bl-pile" id="blPile" data-noi18n></div>
+    <div class="bl-steps">
+      <h2>Take off the clouds, keep only the wheat land.</h2>
+      <p>A raw image mixes clouds, forests, orchards and wheat. This one, from March 2018, goes through three operations before I trust it.</p>
+      <ol id="blMaskSteps">
+        <li><button type="button"><b>The image as received</b><span>NDVI from 6 to 21 March 2018. White is cloud or snow.</span></button></li>
+        <li><button type="button"><b>Remove clouds and snow</b><span>Each pixel comes with a reliability code. Those marked cloud or snow are dropped, 5 % of this image.</span></button></li>
+        <li><button type="button"><b>Bring in the cereal map</b><span>ESA WorldCereal gives the share of cereals in each 500 m square. I keep pixels above 50 %. That was enough for 43 provinces, 8 needed 30 % and 5 needed 15 %.</span></button></li>
+        <li><button type="button"><b>What is left</b><span>The greenness of cereal land alone. Its weighted mean becomes one value per province and per date.</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist" id="curves">
+  <div class="wrap">
+    <div class="head"><div><h2>Eleven seasons of wheat, woven province by province.</h2></div><p>One row per province, from north to south. One column per image, from October 2015 to June 2026. Dark green is dense wheat. The pale bands are the droughts. Point at a row to draw its curves.</p></div>
+    <div class="bl-weave" id="blWeave" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night" id="weather">
+  <div class="wrap bl-wea">
+    <div class="bl-map" id="blWeather" data-noi18n></div>
+    <div class="bl-tx">
+      <h2>Weather explains what the image shows.</h2>
+      <p>NASA POWER gives seven variables a day since 2014, with no account. Here is what I do with them.</p>
+      <ol class="bl-list">
+        <li><b>Choose the points</b><span>Only the 95 grid points that carry at least 5 % of a province's cereals are kept.</span></li>
+        <li><b>Clean</b><span>The source sometimes gives impossible rain, up to 831 mm in a day. The 80 values above 80 mm were brought back to 80 mm.</span></li>
+        <li><b>Average by province</b><span>Each point weighs as much as the cereals around it. Point at a province to see its own.</span></li>
+        <li><b>Compute evaporative demand</b><span>Temperature, humidity, wind and radiation give ET0, the water the air asks for, with the Penman-Monteith equation.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="water">
+  <div class="wrap">
+    <div class="head"><div><h2>Did the wheat have enough to drink?</h2></div><p>A rainfall total says little. What matters is the water left in the soil when the plant needs it. I treat the soil as a 130 mm tank: rain fills it, wheat empties it, day after day.</p></div>
+    <div class="bl-water" id="blWater" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec mist" id="features">
+  <div class="wrap">
+    <div class="head"><div><h2>834 harvests described by 30 variables.</h2></div><p>This is the real training table. From left to right, the 834 harvests, from the worst yield to the best. From top to bottom, the variables. Darker means higher. Where the colour deepens towards the right, the variable follows the yield.</p></div>
+    <div class="bl-table" id="blTable" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night" id="exams">
+  <div class="wrap">
+    <div class="head"><div><h2>Hide the answer, then ask the question.</h2></div><p>If lines are hidden at random, the model already knows whether the year was dry, and its score flatters it. So the models sit three exams. The red cells are the ones they cannot see.</p></div>
+    <div class="bl-exam" id="blExam" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="models">
+  <div class="wrap">
+    <div class="head"><div><h2>Ten models, trained and tested the same way.</h2></div><p>From a simple mean to deep learning. Choose one to see how it works, its settings, how it turns greenness and rain into a yield, and what it announced for the 834 harvests hidden from it.</p></div>
+    <div class="bl-bench" id="blBench" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec night bl-res" id="results">
+  <div class="wrap">
+    <div class="head"><div><h2>What the forecast is worth.</h2></div><p>The Gaussian process wins both main exams. It borrows from neighbouring provinces, suits a small table, and says how unsure it is.</p></div>
+    <div class="bl-kpi">
+      <div><b><span data-count="0.67">0.67</span></b><p>R² weighted by area, on a year the model has never seen, forecast at the end of March.</p></div>
+      <div><b><span data-count="4.7">4.7</span> <small>q/ha</small></b><p>Mean error for a province, two months before the harvest.</p></div>
+      <div><b><span data-count="0.82">0.82</span></b><p>R² when part of the year's figures are already published and the map only has to be completed.</p></div>
+      <div><b><span data-count="80">80</span> <small>%</small></b><p>Of official yields fall inside the 80 % range that comes with each forecast.</p></div>
+    </div>
+    <div class="bl-charts" id="blCharts" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec" id="maps">
+  <div class="wrap">
+    <div class="head"><div><h2>The map announced in March, the map counted after harvest.</h2></div><p>For each year, the model learned from the others and stopped at the end of March. For 2025 and 2026, no yield by province is published yet: only the forecast, made at the end of May, exists.</p></div>
+    <div class="bl-tri" id="blMaps" data-noi18n></div>
+  </div>
+</section>
+
+<section class="sec mist" id="sentinel">
+  <div class="wrap">
+    <div class="head"><div><h2>From the province down to the field.</h2></div><p>The model learned with MODIS, whose pixel covers 25 hectares. A field needs Sentinel-2 and its 10 metres. I compared both satellites at the same place and in the same weeks, so that they speak the same scale.</p></div>
+    <div class="bl-s2" id="blS2" data-noi18n></div>
+  </div>
+</section>
+
+<section class="wh-san" id="sanabil">
+  <div class="wrap">
+    <div class="wh-santxt">
+      <span class="wh-logo" id="whLogo" aria-label="Sanabil"></span>
+      <h2>The forecast, in the farmer's hands</h2>
+      <p>Draw a field on the map. Sanabil reads its satellite images and the season's weather, runs the model in the browser, then gives a yield, its range, the reasons behind it and a PDF note.</p>
+      <p>In Arabic, French, English and Spanish.</p>
+      <a class="btn btn-gold" href="https://marouanjebrouni.github.io/sanabil/" target="_blank" rel="noopener">Open Sanabil <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+    <a class="wh-screens" id="whScreens" href="https://marouanjebrouni.github.io/sanabil/" target="_blank" rel="noopener" aria-label="Open Sanabil">
+      <img class="big" src="assets/ble/sanabil_1.webp" alt="Sanabil: a field in Morocco with its estimated wheat yield" loading="lazy" width="1405" height="790">
+      <img class="tel" src="assets/ble/sanabil_2.webp" alt="Sanabil on a phone, in Arabic" loading="lazy" width="364" height="790">
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="wrap">
+    <div class="head"><div><h2>The full report, in the language you prefer.</h2></div><p>State of the art, materials, methods, results, limits and references.</p></div>
+    <div class="bl-dl rv">
+      <a class="bl-book" href="downloads/Rapport_Ble_Marouan_JEBROUNI_FR.pdf" download><span class="cv"><img src="assets/ble/rapport-fr.jpg" alt="" loading="lazy"></span><span class="tx"><i lang="fr" data-noi18n>Français</i><b>Download in French</b><small>PDF · 64 pages · 4.9 MB</small></span></a>
+      <a class="bl-book" href="downloads/Report_Wheat_Marouan_JEBROUNI_EN.pdf" download><span class="cv"><img src="assets/ble/rapport-en.jpg" alt="" loading="lazy"></span><span class="tx"><i lang="en" data-noi18n>English</i><b>Download in English</b><small>PDF · 63 pages · 4.8 MB</small></span></a>
+      <a class="bl-git" href="https://github.com/marouanjebrouni/prediction-rendement-ble" target="_blank" rel="noopener" aria-label="Code and data on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    </div>
+    <div class="note" style="margin-top:2rem"><b>What is not proven yet.</b> The accuracy is measured on provinces, not on fields: no field has been weighed at harvest. With nine seasons, extreme years are smoothed. The official figure for El Hajeb in 2024 looks wrong; I kept it and said so in the report.</div>
+    <div class="pnav" style="margin-top:3rem"><a class="btn btn-line-dark" href="argan-yield.html">← SIG-ARGANE</a><a class="btn btn-dark" href="soil-organic-matter.html">Next: Soil organic matter mapping <span class="arr" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="brand" style="color:#fff"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></span><p style="margin-top:.9rem;max-width:40ch">Agronomist engineer, data science in agriculture.</p></div>
+    <div><h4>Projects</h4><a href="wheat-yield.html">Wheat yield prediction</a><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="ciff-land.html">Women and land, CIFF</a><a href="argan-yield.html">SIG-ARGANE argan yield</a></div>
+    <div><h4>Contact</h4><a href="mailto:marouanjebrouni839@gmail.com">marouanjebrouni839@gmail.com</a><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#">Back to top ↑</a></div>
+    <div class="base"><span>© Marouan Jebrouni</span><span>Satellite: contains modified Copernicus Sentinel data 2016 to 2026; Sentinel-2 cloudless, s2maps.eu by EOX (CC BY 4.0); NASA MODIS, served by Microsoft Planetary Computer · Weather: NASA POWER · Relief: AWS Terrain Tiles · Cereals: ESA WorldCereal · Yields: Haut-Commissariat au Plan, Elbouchti and Derrouz (Zenodo) · Boundaries: geoBoundaries, © OpenStreetMap contributors, Natural Earth · Photo: Pascal Debrunner, Unsplash</span></div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/ble/wheat-data.js"></script>
+<script src="assets/ble/projet.js"></script>
+<script src="assets/js/wind.js"></script>
+<script src="assets/js/wheat.js?v=2"></script>
+<script src="assets/i18n/wheat.js?v=2"></script>
+<script src="assets/js/prefs.js"></script>
+</body>
+</html>

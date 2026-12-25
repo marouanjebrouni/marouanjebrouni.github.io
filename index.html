@@ -24,8 +24,8 @@
 <meta name="theme-color" content="#0a1114">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/duo.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/duo.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marouan Jebrouni","jobTitle":"State Engineer in Agronomic Sciences, Data Science in Agriculture","alumniOf":"Institut Agronomique et Vétérinaire Hassan II","address":{"@type":"PostalAddress","addressLocality":"Rabat","addressCountry":"MA"},"email":"mailto:marouanjebrouni839@gmail.com","url":"https://marouanjebrouni.com/","sameAs":["https://www.linkedin.com/in/marouan-jebrouni-3116972b4","https://www.youtube.com/@mar1jebrouni"]}</script>
 </head>
 <body>
@@ -109,11 +109,11 @@
 <section class="band" id="projects" style="padding-top:0">
   <div class="wrap">
     <div class="ptop"><div><span class="label">Projects</span><h2>Selected work.</h2></div>
-      <p class="lead" style="max-width:44ch;margin:0">Four projects, each told from data collection to result, with the figures and videos that show how it was done.</p></div>
+      <p class="lead" style="max-width:44ch;margin:0">Five projects, each told from data collection to result, with the figures and videos that show how it was done.</p></div>
     <div class="duo" id="duo">
       <canvas class="dz" aria-hidden="true"></canvas><canvas class="dp" aria-hidden="true"></canvas>
       <div class="dt a"><div class="dh"><button type="button" aria-expanded="false" aria-controls="liste-1">Institutional projects</button></div><p>A final-year project at UM6P, an internship at Pôle Digital, an assignment with ANDZOA.</p><div class="dl"><span class="u"><img src="assets/img/logos/um6p.svg" alt="UM6P, Mohammed VI Polytechnic University"></span><span><img src="assets/img/logos/pole-digital.png" alt="Pôle Digital"></span><span><img src="assets/img/logos/andzoa.png" alt="ANDZOA"></span></div></div>
-      <div class="dt b"><div class="dh"><button type="button" aria-expanded="false" aria-controls="liste-2">Personal projects</button></div><p>A subject I chose and carried out on my own, from raw data to map.</p><div class="dc" data-noi18n aria-hidden="true"></div></div>
+      <div class="dt b"><div class="dh"><button type="button" aria-expanded="false" aria-controls="liste-2">Personal projects</button></div><p>Two subjects I chose and carried out on my own, from raw data to map.</p><div class="dc" data-noi18n aria-hidden="true"></div></div>
       <button class="dbar a" type="button" title="Back to the two categories">Institutional projects</button><button class="dbar b" type="button" title="Back to the two categories">Personal projects</button>
       <button class="dsl a" type="button">Institutional projects</button><button class="dsl b" type="button">Personal projects</button>
     </div>
@@ -139,6 +139,12 @@
       <button class="dback" type="button">Back to the two categories</button>
     </div>
     <div class="dlist" id="liste-2">
+      <article class="pfeat ble rv">
+        <div class="pm"><img src="assets/ble/carte_verte.webp" alt="A green wheat field at first light, with a hot-air balloon in the distance" loading="lazy" style="object-position:62% 60%"><img class="swap" src="assets/ble/carte_mure.webp" alt="" loading="lazy" style="object-position:62% 60%"><canvas data-anim="card" aria-hidden="true"></canvas><span class="lbl">MARCH → JUNE</span></div>
+        <div class="pb"><span class="num">Remote sensing · Machine learning · Web</span><h3><a href="wheat-yield.html">Predicting Morocco's wheat yield before the harvest</a></h3>
+          <p>Satellite images, daily weather and nine seasons of official yields, tested on harvests the model never saw. The forecast then comes down to a single field, in a portal called Sanabil.</p>
+          <div class="minis"><div>4.7<span>q/ha mean error, two months ahead</span></div><div>9<span>harvests hidden from the model</span></div><div>56<span>provinces</span></div></div>
+          <div class="row"><span class="go">See the project <i>→</i></span><a class="btn btn-gold" href="https://marouanjebrouni.github.io/sanabil/" target="_blank" rel="noopener">Open Sanabil <span class="arr" aria-hidden="true">↗</span></a></div></div></article>
       <a class="pfeat rv" href="soil-organic-matter.html">
         <div class="pm"><img src="assets/soil/s2_study.jpg" alt="Sentinel-2 view of the Meuse floodplain" loading="lazy" style="object-position:50% 40%"><img class="swap" src="assets/soil/som_overlay.png" alt="" loading="lazy" style="object-position:50% 40%"><canvas data-anim="card" aria-hidden="true"></canvas><span class="lbl">SENTINEL-2 · KRIGED SOM</span></div>
         <div class="pb"><span class="num">Soil · Geostatistics</span><h3>Digital mapping of soil organic matter</h3>
@@ -155,7 +161,9 @@
   <div class="wrap">
     <span class="label">Results</span>
     <h2 style="max-width:20ch">Models tested on real fields, with results I can explain.</h2>
-    <div class="kpis">
+    <div class="kpis six">
+      <div class="kpi rv"><span class="tagk">Wheat yield</span><div class="v"><span data-count="0.67">0.67</span><small>R²</small></div><p>Wheat yield of 56 provinces predicted at the end of March, on years the model has never seen.</p><a href="wheat-yield.html#results">Wheat project →</a></div>
+      <div class="kpi rv d1"><span class="tagk">Wheat yield</span><div class="v"><span data-count="4.7">4.7</span><small>q/ha</small></div><p>Mean error for a province, two months before the harvest. Ten models compared on hidden years.</p><a href="wheat-yield.html#models">The ten models →</a></div>
       <div class="kpi rv"><span class="tagk">Maize fusarium</span><div class="v"><span data-count="84">84</span><small>%</small></div><p>Overall accuracy separating healthy and diseased maize from drone multispectral features, on the held-out test set.</p><a href="maize-fusarium.html#models">Maize project →</a></div>
       <div class="kpi rv d1"><span class="tagk">Maize fusarium</span><div class="v"><span data-count="85">85</span><small>% / 80 %</small></div><p>Diseased zones found (recall) and correct among those flagged (precision), with RFE-selected features.</p><a href="maize-fusarium.html#models">How the model was built →</a></div>
       <div class="kpi rv d2"><span class="tagk">Soil map</span><div class="v"><span data-count="90">90</span><small>%</small></div><p>Of observations fall inside the stated 90 % prediction interval of my soil organic matter map.</p><a href="soil-organic-matter.html#cs-uncert">Soil case study →</a></div>
@@ -191,8 +199,8 @@
   </div>
 </section>
 
-<section class="band night contact" id="contact">
-  <canvas data-anim="topo" aria-hidden="true"></canvas>
+<section class="band night contact champ" id="contact">
+  <canvas data-wind='{"src":"assets/img/contact_field.webp","focusY":0.5}' aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="label">Contact</span>
@@ -215,15 +223,16 @@
   <div class="wrap">
     <div><span class="brand" style="color:#fff"><span class="mono">M<b>J</b></span><span>Marouan Jebrouni</span></span>
       <p style="margin-top:.9rem;max-width:40ch">Agronomist engineer, data science in agriculture. Drone imaging, soil mapping and machine learning for better field decisions.</p></div>
-    <div><h4>Projects</h4><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="ciff-land.html">Women and land, CIFF</a><a href="argan-yield.html">SIG-ARGANE argan yield</a></div>
+    <div><h4>Projects</h4><a href="wheat-yield.html">Wheat yield prediction</a><a href="maize-fusarium.html">Maize fusarium detection</a><a href="soil-organic-matter.html">Soil organic matter mapping</a><a href="ciff-land.html">Women and land, CIFF</a><a href="argan-yield.html">SIG-ARGANE argan yield</a></div>
     <div><h4>Contact</h4><a href="mailto:marouanjebrouni839@gmail.com">marouanjebrouni839@gmail.com</a><a href="https://www.linkedin.com/in/marouan-jebrouni-3116972b4" target="_blank" rel="noopener">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div>
-    <div class="base"><span>© Marouan Jebrouni</span><span>Photos and drone imagery: Marouan Jebrouni · Hero photos: Unsplash · Satellite imagery: Copernicus Sentinel-2 (EOX cloudless, Microsoft Planetary Computer)</span></div>
+    <div class="base"><span>© Marouan Jebrouni</span><span>Photos and drone imagery: Marouan Jebrouni · Hero photos: Unsplash · Field photos: Szcze hoo and Pascal Debrunner, Unsplash · Satellite imagery: Copernicus Sentinel-2 (EOX cloudless, Microsoft Planetary Computer) · Wheat yields: Haut-Commissariat au Plan</span></div>
   </div>
 </footer>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/wind.js"></script>
 <script src="assets/duo/duo-data.js?v=3"></script>
-<script src="assets/js/duo.js?v=3"></script>
-<script src="assets/i18n/index.js?v=5"></script>
+<script src="assets/js/duo.js?v=4"></script>
+<script src="assets/i18n/index.js?v=7"></script>
 <script src="assets/js/prefs.js"></script>
 </body>
 </html>
